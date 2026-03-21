@@ -1,8 +1,8 @@
 {
   "/page": "app/page.js",
   "/categories/[slug]/page": "app/categories/[slug]/page.js",
-  "/categories/page": "app/categories/page.js",
   "/fatwas/[slug]/page": "app/fatwas/[slug]/page.js",
   "/about/page": "app/about/page.js",
-  "/fatwas/page": "app/fatwas/page.js"
+  "/fatwas/page": "app/fatwas/page.js",
+  "/admin/login/page": "app/admin/login/page.js"
 }

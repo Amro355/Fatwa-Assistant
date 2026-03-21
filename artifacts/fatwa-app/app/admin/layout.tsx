@@ -1,5 +1,4 @@
 import { isAdminAuthenticated } from "@/lib/auth";
-import { redirect } from "next/navigation";
 import Link from "next/link";
 import { adminLogout } from "@/lib/actions";
 import {
@@ -13,17 +12,20 @@ import {
 } from "lucide-react";
 
 const navLinks = [
-  { href: "/admin", label: "لوحة التحكم", icon: LayoutDashboard, exact: true },
-  { href: "/admin/articles", label: "الفتاوى", icon: BookOpen, exact: false },
-  { href: "/admin/categories", label: "التصنيفات", icon: FolderTree, exact: false },
-  { href: "/admin/import", label: "استيراد البيانات", icon: Upload, exact: false },
-  { href: "/admin/reports", label: "التقارير", icon: BarChart2, exact: false },
-  { href: "/admin/settings", label: "الإعدادات", icon: Settings, exact: false },
+  { href: "/admin", label: "لوحة التحكم", icon: LayoutDashboard },
+  { href: "/admin/articles", label: "الفتاوى", icon: BookOpen },
+  { href: "/admin/categories", label: "التصنيفات", icon: FolderTree },
+  { href: "/admin/import", label: "استيراد البيانات", icon: Upload },
+  { href: "/admin/reports", label: "التقارير", icon: BarChart2 },
+  { href: "/admin/settings", label: "الإعدادات", icon: Settings },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const isAuth = await isAdminAuthenticated();
-  if (!isAuth) redirect("/admin/login");
+
+  if (!isAuth) {
+    return <>{children}</>;
+  }
 
   return (
     <div className="flex min-h-screen bg-muted/30">
