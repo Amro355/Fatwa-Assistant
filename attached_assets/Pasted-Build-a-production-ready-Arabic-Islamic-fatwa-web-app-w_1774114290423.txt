@@ -1,0 +1,204 @@
+Build a production-ready Arabic Islamic fatwa web app with a clean admin dashboard. The app must be RTL-first, mobile-first, and designed for Arabic users.
+
+Main goal:
+Create an application that reads from my existing database of fatwas and automatically organizes the content into structured sections (Abwab / categories), subcategories, searchable fatwa pages, and admin settings.
+
+Critical rule:
+This app must NOT invent fatwas from AI.
+It must only display, search, filter, and organize fatwas that exist in the database.
+If an answer is not found in the database, show a polite message such as:
+"لم يتم العثور على فتوى مطابقة في قاعدة البيانات"
+Do not generate religious rulings from the model.
+
+Tech requirements:
+- Use a modern full-stack architecture.
+- Preferred stack: Next.js + TypeScript + PostgreSQL + Prisma + Tailwind CSS.
+- Build a professional admin dashboard.
+- Clean codebase, modular structure, reusable components.
+- Environment variables for secrets and database credentials.
+- Add seed/example data only if necessary for testing.
+- Prepare the app so I can later replace the example data with my real database.
+
+Database integration:
+I already have a database.
+You should build the app so it can:
+1. Connect to an existing database.
+2. Read fatwas and organize them into:
+   - Main categories (Abwab)
+   - Subcategories
+   - Scholars / Muftis
+   - Topics / tags
+   - Sources / references
+3. Support importing from either:
+   - PostgreSQL tables
+   - MySQL tables
+   - JSON file
+   - CSV file
+Create a data adapter layer so changing the source later is easy.
+
+Assume the fatwa data may contain fields like:
+- id
+- question
+- answer
+- category
+- subcategory
+- scholar_name
+- source_book
+- source_url
+- tags
+- language
+- status
+- created_at
+- updated_at
+
+If my existing schema is different, create a mapping layer so I can map my columns manually from settings or a config file.
+
+Frontend requirements:
+Create these pages and features:
+- Home page
+- Categories page
+- Subcategories page
+- Fatwa details page
+- Scholars page
+- Search results page
+- Favorites page
+- About page
+- Contact page
+- Settings page
+- Admin dashboard
+
+Home page must include:
+- Search bar
+- Featured categories
+- Latest fatwas
+- Popular topics
+- Scholar list preview
+
+Fatwa detail page must include:
+- Question
+- Answer
+- Category
+- Scholar
+- Source / reference
+- Related fatwas
+- Copy button
+- Share button
+- Save to favorites
+- Report issue button
+
+Search requirements:
+- Full-text Arabic search
+- Search by question text
+- Search by answer text
+- Search by scholar
+- Search by category
+- Search by tags
+- Sort by newest / oldest / most relevant
+- Typo-tolerant search if possible
+- Fast search experience
+
+Admin dashboard requirements:
+Create a full admin panel with:
+- Overview statistics
+- Manage categories
+- Manage subcategories
+- Manage fatwas
+- Manage scholars
+- Manage tags
+- Manage sources
+- Manage users
+- Manage homepage sections
+- Review reported issues
+- Import/export data
+- Backup tools
+- Logs / activity history
+
+Settings requirements:
+Create a complete settings system with:
+- General settings
+- Site name
+- Logo / favicon
+- Primary colors
+- Arabic typography settings
+- SEO settings
+- Social links
+- Contact info
+- Footer settings
+- Search behavior settings
+- Database connection settings
+- Data mapping settings
+- User roles and permissions
+- Moderation settings
+- Cache settings
+- Backup settings
+- Analytics settings
+
+User system:
+- Guest users can browse and search
+- Registered users can save favorites
+- Admin can manage all content
+- Optional editor role for content moderation
+
+Content workflow:
+- Draft
+- Published
+- Archived
+- Flagged for review
+
+Arabic UX requirements:
+- Full RTL support
+- Excellent Arabic font rendering
+- Elegant spacing for Arabic text
+- Responsive on mobile
+- Fast loading
+- Accessible UI
+- Dark mode toggle
+
+Safety and trust:
+- Show source/reference clearly on each fatwa
+- Show scholar name clearly
+- Show last update date if available
+- Add disclaimer in footer:
+  "هذا التطبيق يعرض الفتاوى من مصادر مخزنة في قاعدة البيانات، ولا ينشئ فتاوى جديدة تلقائياً."
+- Add admin option to disable any fatwa instantly
+- Add report button for incorrect classification or bad source data
+
+Data organization logic:
+- Automatically group fatwas into categories and subcategories
+- If categories are missing, infer temporary groupings from tags or source metadata
+- Build a clean taxonomy manager in admin to manually refine categories
+- Avoid duplicate fatwas
+- Add slug generation for SEO-friendly URLs
+- Normalize scholar names and tags when possible
+
+Import tools:
+Build an import wizard where I can:
+- Upload CSV
+- Upload JSON
+- Connect database
+- Preview records before import
+- Map columns to app fields
+- Validate missing fields
+- Detect duplicates
+- Import safely
+
+Deliverables:
+- Complete working app
+- Clear folder structure
+- Database schema
+- Admin dashboard
+- Settings system
+- Sample import tool
+- Instructions in README for:
+  - running locally
+  - connecting my real database
+  - changing branding
+  - deploying the app
+  - managing data imports
+
+Important implementation notes:
+- Ask me for my real schema if needed before making assumptions.
+- If some columns are unknown, create a flexible schema mapping step.
+- Prioritize reliability, Arabic UX, structured fatwa browsing, and admin manageability.
+- Start by scaffolding the full app architecture, database models, admin dashboard, and import flow.
+- Then generate the UI pages and connect them to the database.
