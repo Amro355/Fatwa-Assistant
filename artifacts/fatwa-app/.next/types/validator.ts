@@ -65,6 +65,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../app/admin/categories/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/admin/categories">> = Specific
+  const handler = {} as typeof import("../../app/admin/categories/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../app/admin/import/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/admin/import">> = Specific
@@ -200,37 +209,10 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
-// Validate ../../app/api/admin/articles/toggle/route.ts
+// Validate ../../app/api/admin/import/route.ts
 {
-  type __IsExpected<Specific extends RouteHandlerConfig<"/api/admin/articles/toggle">> = Specific
-  const handler = {} as typeof import("../../app/api/admin/articles/toggle/route.js")
-  type __Check = __IsExpected<typeof handler>
-  // @ts-ignore
-  type __Unused = __Check
-}
-
-// Validate ../../app/api/admin/reports/reviewed/route.ts
-{
-  type __IsExpected<Specific extends RouteHandlerConfig<"/api/admin/reports/reviewed">> = Specific
-  const handler = {} as typeof import("../../app/api/admin/reports/reviewed/route.js")
-  type __Check = __IsExpected<typeof handler>
-  // @ts-ignore
-  type __Unused = __Check
-}
-
-// Validate ../../app/api/favorites/route.ts
-{
-  type __IsExpected<Specific extends RouteHandlerConfig<"/api/favorites">> = Specific
-  const handler = {} as typeof import("../../app/api/favorites/route.js")
-  type __Check = __IsExpected<typeof handler>
-  // @ts-ignore
-  type __Unused = __Check
-}
-
-// Validate ../../app/api/report/route.ts
-{
-  type __IsExpected<Specific extends RouteHandlerConfig<"/api/report">> = Specific
-  const handler = {} as typeof import("../../app/api/report/route.js")
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/admin/import">> = Specific
+  const handler = {} as typeof import("../../app/api/admin/import/route.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

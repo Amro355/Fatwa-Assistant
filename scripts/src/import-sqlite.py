@@ -6,7 +6,7 @@ import os
 import re
 import sys
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "../../attached_assets/التعديل_مع_الكلام_1774113870569.db")
+DB_PATH = os.environ.get("IMPORT_DB_PATH") or os.path.join(os.path.dirname(__file__), "../../attached_assets/التعديل_مع_الكلام_1774113870569.db")
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
 if not DATABASE_URL:

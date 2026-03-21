@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getStats, getSettings } from "@/lib/queries";
 import Link from "next/link";
 import { adminLogout } from "@/lib/actions";
-import { BookOpen, Tag, FileText, Settings, LogOut, Database, Flag } from "lucide-react";
+import { BookOpen, Tag, FileText, Settings, LogOut, Database, Flag, FolderTree } from "lucide-react";
 
 export default async function AdminDashboard() {
   const isAuth = await isAdminAuthenticated();
@@ -62,6 +62,21 @@ export default async function AdminDashboard() {
       )}
 
       <div className="grid md:grid-cols-2 gap-4">
+        <Link
+          href="/admin/categories"
+          className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-sm transition-all group"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+              <FolderTree className="w-6 h-6 text-accent" />
+            </div>
+            <div>
+              <h3 className="font-bold text-foreground">إدارة التصنيفات</h3>
+              <p className="text-muted-foreground text-sm mt-0.5">عرض وحذف التصنيفات</p>
+            </div>
+          </div>
+        </Link>
+
         <Link
           href="/admin/articles"
           className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-sm transition-all group"

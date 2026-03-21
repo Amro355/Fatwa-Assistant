@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Heart, ExternalLink } from "lucide-react";
+import { getFavoriteArticles } from "@/lib/server-actions";
 
 interface FatwaItem {
   id: number;
@@ -22,11 +23,8 @@ export default function FavoritesList() {
         return;
       }
       try {
-        const res = await fetch(`/api/favorites?ids=${ids.join(",")}`);
-        if (res.ok) {
-          const data = await res.json();
-          setFavorites(data);
-        }
+        const data = await getFavoriteArticles(ids);
+        setFavorites(data);
       } catch {}
       setLoading(false);
     };

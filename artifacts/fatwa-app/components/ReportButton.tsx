@@ -2,6 +2,7 @@
 
 import { Flag } from "lucide-react";
 import { useState } from "react";
+import { submitReportAction } from "@/lib/server-actions";
 
 interface Props {
   articleId: number;
@@ -20,24 +21,18 @@ export default function ReportButton({ articleId }: Props) {
   const [reason, setReason] = useState(REASONS[0]);
   const [customReason, setCustomReason] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("loading");
     const finalReason = reason === "سبب آخر" ? customReason : reason;
-    try {
-      const res = await fetch("/api/report", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ articleId, reason: finalReason }),
-      });
-      if (res.ok) {
-        setStatus("done");
-        setTimeout(() => { setOpen(false); setStatus("idle"); }, 2000);
-      } else {
-        setStatus("error");
-      }
-    } catch {
+    const result = await submitReportAction(articleId, finalReason);
+    if (result.success) {
+      setStatus("done");
+      setTimeout(() => { setOpen(false); setStatus("idle"); }, 2000);
+    } else {
+      setErrorMsg(result.error ?? "حدث خطأ");
       setStatus("error");
     }
   };
@@ -83,7 +78,7 @@ export default function ReportButton({ articleId }: Props) {
               required
             />
           )}
-          {status === "error" && <p className="text-destructive text-xs">حدث خطأ، حاول مرة أخرى.</p>}
+          {status === "error" && <p className="text-destructive text-xs">{errorMsg}</p>}
           <div className="flex gap-2">
             <button
               type="submit"
