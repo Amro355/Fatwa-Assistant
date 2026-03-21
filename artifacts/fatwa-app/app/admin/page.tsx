@@ -1,10 +1,14 @@
 import { getStats } from "@/lib/queries";
+import { hasNonStandardSlugs } from "@/lib/server-actions";
 import Link from "next/link";
 import { BookOpen, Tag, FileText, Settings, Database, Flag, FolderTree } from "lucide-react";
 import SeedButton from "@/components/admin/SeedButton";
+import FixSlugsButton from "@/components/admin/FixSlugsButton";
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
-  const stats = await getStats();
+  const [stats, hasBadSlugs] = await Promise.all([getStats(), hasNonStandardSlugs()]);
   const isEmpty = Number(stats.articles) === 0;
 
   return (
@@ -15,6 +19,7 @@ export default async function AdminDashboard() {
       </div>
 
       {isEmpty && <SeedButton />}
+      {!isEmpty && hasBadSlugs && <FixSlugsButton />}
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4 mb-10">

@@ -11,7 +11,7 @@ import {
   getArticlesByIds,
 } from "./queries";
 import { isAdminAuthenticated } from "./auth";
-import { db, articlesTable, categoriesTable, settingsTable, eq, sql, count } from "./db";
+import { db, articlesTable, categoriesTable, researchDocumentsTable, settingsTable, eq, sql, count } from "./db";
 
 function slugify(text: string, maxLen = 40): string {
   return text
@@ -291,5 +291,36 @@ export async function seedDatabaseAction(): Promise<{ success: boolean; message:
     await pool.end().catch(() => {});
     const msg = e instanceof Error ? e.message : String(e);
     return { success: false, message: `خطأ: ${msg}` };
+  }
+}
+
+export async function fixSlugsAction(): Promise<{ success: boolean; message: string }> {
+  if (!(await isAdminAuthenticated())) return { success: false, message: "غير مصرح" };
+  try {
+    const [a, c, r] = await Promise.all([
+      db.execute(sql`UPDATE articles SET slug = 'fatwa-' || id WHERE slug !~ '^fatwa-[0-9]+'`),
+      db.execute(sql`UPDATE categories SET slug = 'cat-' || id WHERE slug !~ '^cat-[0-9]+'`),
+      db.execute(sql`UPDATE research_documents SET slug = 'research-' || id WHERE slug !~ '^research-[0-9]+'`),
+    ]);
+    revalidatePath("/", "layout");
+    return {
+      success: true,
+      message: `تم إصلاح السلاغات: ${(a as { rowCount?: number }).rowCount ?? 0} فتوى، ${(c as { rowCount?: number }).rowCount ?? 0} تصنيف، ${(r as { rowCount?: number }).rowCount ?? 0} بحث`,
+    };
+  } catch (e: unknown) {
+    const msg = e instanceof Error ? e.message : String(e);
+    return { success: false, message: `خطأ: ${msg}` };
+  }
+}
+
+export async function hasNonStandardSlugs(): Promise<boolean> {
+  try {
+    const result = await db.execute(
+      sql`SELECT EXISTS(SELECT 1 FROM articles WHERE slug !~ '^fatwa-[0-9]+$') as has_bad`
+    );
+    const row = (result as unknown as { rows: Array<Record<string, unknown>> }).rows?.[0];
+    return row?.has_bad === true;
+  } catch {
+    return false;
   }
 }

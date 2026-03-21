@@ -23,10 +23,6 @@ def slugify_text(text, max_len=40):
     return text[:max_len].rstrip('-')
 
 def make_slug(prefix, id_, title=None):
-    if title:
-        part = slugify_text(title)
-        if part:
-            return f"{id_}-{part}"
     return f"{prefix}-{id_}"
 
 def compute_level(id_, parent_map):
