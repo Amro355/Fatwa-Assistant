@@ -48,6 +48,8 @@ export default function Header({ siteName }: { siteName: string }) {
             <Link href="/categories" className="hover:text-accent transition-colors">التصنيفات</Link>
             <Link href="/search" className="hover:text-accent transition-colors">البحث</Link>
             <Link href="/research" className="hover:text-accent transition-colors">الأبحاث</Link>
+            <Link href="/favorites" className="hover:text-accent transition-colors">المفضلة</Link>
+            <Link href="/about" className="hover:text-accent transition-colors">عن الموسوعة</Link>
           </nav>
 
           <button
@@ -80,6 +82,9 @@ export default function Header({ siteName }: { siteName: string }) {
               <Link href="/categories" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">التصنيفات</Link>
               <Link href="/search" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">البحث</Link>
               <Link href="/research" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">الأبحاث</Link>
+              <Link href="/favorites" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">المفضلة</Link>
+              <Link href="/about" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">عن الموسوعة</Link>
+              <Link href="/contact" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">تواصل معنا</Link>
             </nav>
           </div>
         )}

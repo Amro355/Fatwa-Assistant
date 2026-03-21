@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getStats, getSettings } from "@/lib/queries";
 import Link from "next/link";
 import { adminLogout } from "@/lib/actions";
-import { BookOpen, Tag, FileText, Settings, LogOut, Database } from "lucide-react";
+import { BookOpen, Tag, FileText, Settings, LogOut, Database, Flag } from "lucide-react";
 
 export default async function AdminDashboard() {
   const isAuth = await isAdminAuthenticated();
@@ -51,8 +51,47 @@ export default async function AdminDashboard() {
         </div>
       </div>
 
-      {/* Quick Actions */}
+      {/* Reports alert */}
+      {Number(stats.reports) > 0 && (
+        <div className="mb-6 flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4 text-amber-800">
+          <Flag className="w-5 h-5 shrink-0" />
+          <span className="text-sm">
+            يوجد <strong>{Number(stats.reports).toLocaleString("ar-SA")}</strong> بلاغ — <Link href="/admin/reports" className="underline">مراجعتها</Link>
+          </span>
+        </div>
+      )}
+
       <div className="grid md:grid-cols-2 gap-4">
+        <Link
+          href="/admin/articles"
+          className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-sm transition-all group"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+              <FileText className="w-6 h-6 text-primary" />
+            </div>
+            <div>
+              <h3 className="font-bold text-foreground">إدارة الفتاوى</h3>
+              <p className="text-muted-foreground text-sm mt-0.5">نشر وإخفاء الفتاوى</p>
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          href="/admin/reports"
+          className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-sm transition-all group"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center group-hover:bg-amber-200 transition-colors">
+              <Flag className="w-6 h-6 text-amber-700" />
+            </div>
+            <div>
+              <h3 className="font-bold text-foreground">البلاغات</h3>
+              <p className="text-muted-foreground text-sm mt-0.5">مراجعة البلاغات المستلمة من المستخدمين</p>
+            </div>
+          </div>
+        </Link>
+
         <Link
           href="/admin/settings"
           className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-sm transition-all group"

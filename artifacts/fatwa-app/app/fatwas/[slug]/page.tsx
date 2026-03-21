@@ -2,6 +2,8 @@ import { getArticleBySlug, getCategoryById, getCategoryBreadcrumb } from "@/lib/
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, Home, Tag, BookOpen } from "lucide-react";
+import FatwaActions from "@/components/FatwaActions";
+import ReportButton from "@/components/ReportButton";
 import type { Metadata } from "next";
 
 interface PageProps {
@@ -83,7 +85,6 @@ export default async function FatwaPage({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Sources */}
         {article.sources && (
           <div className="border-t border-border p-6 md:p-8 bg-muted/30">
             <div className="flex items-center gap-2 mb-3">
@@ -93,10 +94,17 @@ export default async function FatwaPage({ params }: PageProps) {
             <p className="text-muted-foreground text-sm leading-relaxed">{article.sources}</p>
           </div>
         )}
+
+        <div className="border-t border-border p-4 md:p-6">
+          <FatwaActions articleId={article.id} question={article.question} answer={article.answer} />
+        </div>
       </article>
 
-      {/* Navigation */}
-      <div className="mt-8 flex justify-between">
+      <div className="mt-4 flex justify-end">
+        <ReportButton articleId={article.id} />
+      </div>
+
+      <div className="mt-6 flex justify-between">
         <Link
           href="/fatwas"
           className="flex items-center gap-2 text-primary hover:underline text-sm"

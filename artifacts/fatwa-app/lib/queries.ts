@@ -1,4 +1,10 @@
-import { db, articlesTable, categoriesTable, researchDocumentsTable, settingsTable, eq, ilike, and, desc, asc, sql, count, isNull } from "./db";
+import { db, articlesTable, categoriesTable, researchDocumentsTable, settingsTable, reportsTable } from "./db";
+import { eq, ilike, and, or, desc, asc, sql, count, isNull, inArray } from "drizzle-orm";
+
+const publicArticleCondition = and(
+  eq(articlesTable.isPublished, true),
+  eq(articlesTable.isDisabled, false),
+);
 
 export async function getCategories(parentId?: number | null) {
   if (parentId === null) {
@@ -20,12 +26,10 @@ export async function getCategoryById(id: number) {
   return results[0] ?? null;
 }
 
-export async function getArticles({ categoryId, search, limit = 20, offset = 0 }: { categoryId?: number; search?: string; limit?: number; offset?: number } = {}) {
-  const conditions = [];
-  if (categoryId !== undefined) conditions.push(eq(articlesTable.categoryId, categoryId));
-  if (search) conditions.push(ilike(articlesTable.question, `%${search}%`));
-
-  const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+export async function getArticles({ categoryId, limit = 20, offset = 0 }: { categoryId?: number; limit?: number; offset?: number } = {}) {
+  const whereClause = categoryId !== undefined
+    ? and(publicArticleCondition, eq(articlesTable.categoryId, categoryId))
+    : publicArticleCondition;
 
   const [articles, total] = await Promise.all([
     db.select().from(articlesTable).where(whereClause).orderBy(desc(articlesTable.id)).limit(limit).offset(offset),
@@ -36,26 +40,44 @@ export async function getArticles({ categoryId, search, limit = 20, offset = 0 }
 }
 
 export async function getArticleBySlug(slug: string) {
-  const results = await db.select().from(articlesTable).where(eq(articlesTable.slug, slug)).limit(1);
+  const results = await db.select().from(articlesTable)
+    .where(and(eq(articlesTable.slug, slug), publicArticleCondition))
+    .limit(1);
   return results[0] ?? null;
 }
 
 export async function getArticleById(id: number) {
-  const results = await db.select().from(articlesTable).where(eq(articlesTable.id, id)).limit(1);
+  const results = await db.select().from(articlesTable)
+    .where(and(eq(articlesTable.id, id), publicArticleCondition))
+    .limit(1);
   return results[0] ?? null;
 }
 
 export async function searchArticles(query: string, limit = 20, offset = 0) {
-  const conditions = [
-    ilike(articlesTable.question, `%${query}%`),
-  ];
+  const trimmed = query.trim();
+  if (!trimmed) return { articles: [], total: 0 };
+
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  const tsQueryStr = words.map((w) => w.replace(/[!*:&|()]/g, "") + ":*").join(" & ");
+
+  const ftsCondition = sql`to_tsvector('simple', coalesce(${articlesTable.question}, '') || ' ' || coalesce(${articlesTable.answer}, '')) @@ to_tsquery('simple', ${tsQueryStr})`;
+  const ilikeCondition = ilike(articlesTable.question, `%${trimmed}%`);
+
+  const whereCondition = and(publicArticleCondition, or(ftsCondition, ilikeCondition));
 
   const [articles, total] = await Promise.all([
-    db.select().from(articlesTable).where(and(...conditions)).orderBy(desc(articlesTable.id)).limit(limit).offset(offset),
-    db.select({ count: count() }).from(articlesTable).where(and(...conditions)),
+    db.select().from(articlesTable).where(whereCondition).orderBy(desc(articlesTable.id)).limit(limit).offset(offset),
+    db.select({ count: count() }).from(articlesTable).where(whereCondition),
   ]);
 
   return { articles, total: total[0]?.count ?? 0 };
+}
+
+export async function getArticlesByIds(ids: number[]) {
+  if (ids.length === 0) return [];
+  return db.select().from(articlesTable).where(
+    and(publicArticleCondition, inArray(articlesTable.id, ids))
+  );
 }
 
 export async function getResearchDocuments() {
@@ -78,15 +100,17 @@ export async function getSetting(key: string) {
 }
 
 export async function getStats() {
-  const [articleCount, categoryCount, researchCount] = await Promise.all([
-    db.select({ count: count() }).from(articlesTable),
+  const [articleCount, categoryCount, researchCount, reportCount] = await Promise.all([
+    db.select({ count: count() }).from(articlesTable).where(publicArticleCondition),
     db.select({ count: count() }).from(categoriesTable),
     db.select({ count: count() }).from(researchDocumentsTable),
+    db.select({ count: count() }).from(reportsTable),
   ]);
   return {
     articles: articleCount[0]?.count ?? 0,
     categories: categoryCount[0]?.count ?? 0,
     research: researchCount[0]?.count ?? 0,
+    reports: reportCount[0]?.count ?? 0,
   };
 }
 
@@ -102,4 +126,50 @@ export async function getCategoryBreadcrumb(categoryId: number): Promise<{ id: n
     }
   }
   return path;
+}
+
+export async function submitReport(articleId: number, reason: string) {
+  await db.insert(reportsTable).values({ articleId, reason });
+}
+
+export async function getReports(limit = 50, offset = 0) {
+  const [reports, total] = await Promise.all([
+    db.select({
+      id: reportsTable.id,
+      articleId: reportsTable.articleId,
+      reason: reportsTable.reason,
+      isReviewed: reportsTable.isReviewed,
+      createdAt: reportsTable.createdAt,
+      question: articlesTable.question,
+      slug: articlesTable.slug,
+    })
+      .from(reportsTable)
+      .leftJoin(articlesTable, eq(reportsTable.articleId, articlesTable.id))
+      .orderBy(desc(reportsTable.createdAt))
+      .limit(limit)
+      .offset(offset),
+    db.select({ count: count() }).from(reportsTable),
+  ]);
+  return { reports, total: total[0]?.count ?? 0 };
+}
+
+export async function markReportReviewed(reportId: number) {
+  await db.update(reportsTable).set({ isReviewed: true }).where(eq(reportsTable.id, reportId));
+}
+
+export async function getAllArticlesAdmin(limit = 50, offset = 0, search?: string) {
+  const whereClause = search ? ilike(articlesTable.question, `%${search}%`) : undefined;
+  const [articles, total] = await Promise.all([
+    db.select().from(articlesTable).where(whereClause).orderBy(desc(articlesTable.id)).limit(limit).offset(offset),
+    db.select({ count: count() }).from(articlesTable).where(whereClause),
+  ]);
+  return { articles, total: total[0]?.count ?? 0 };
+}
+
+export async function toggleArticleDisabled(id: number, disabled: boolean) {
+  await db.update(articlesTable).set({ isDisabled: disabled, updatedAt: new Date() }).where(eq(articlesTable.id, id));
+}
+
+export async function toggleArticlePublished(id: number, published: boolean) {
+  await db.update(articlesTable).set({ isPublished: published, updatedAt: new Date() }).where(eq(articlesTable.id, id));
 }
