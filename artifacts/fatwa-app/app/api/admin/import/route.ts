@@ -96,7 +96,15 @@ print(json.dumps(result, ensure_ascii=False))
 `;
 
 const CSV_IMPORT_SCRIPT = `
-import sys, json, csv, os, psycopg2, re
+import sys, json, csv, os, re, psycopg2
+
+def slugify(text, max_len=40):
+    text = re.sub(r'[\u0610-\u061a\u064b-\u065f]', '', text or '')
+    text = re.sub(r'[^\u0621-\u063a\u0641-\u064a\w\s-]', '', text)
+    text = text.strip()
+    text = re.sub(r'\s+', '-', text)
+    text = re.sub(r'-+', '-', text)
+    return text[:max_len].rstrip('-')
 
 db_url = os.environ.get('DATABASE_URL')
 path = sys.argv[1]
@@ -130,7 +138,8 @@ with open(path, encoding='utf-8', errors='replace') as f:
 
             cur.execute("SELECT COALESCE(MAX(id),0)+1 FROM articles")
             new_id = cur.fetchone()[0]
-            slug = f"fatwa-{new_id}"
+            prefix = slugify(question)
+            slug = f"{new_id}-{prefix}" if prefix else f"fatwa-{new_id}"
             cur.execute(
                 "INSERT INTO articles (id,question,answer,sources,category_id,slug,is_published,is_disabled,created_at,updated_at) VALUES (%s,%s,%s,%s,%s,%s,true,false,NOW(),NOW()) ON CONFLICT (id) DO NOTHING",
                 (new_id, question, answer, sources, cat_id, slug)
@@ -148,7 +157,16 @@ for e in errors[:20]:
 `;
 
 const JSON_IMPORT_SCRIPT = `
-import sys, json, os, psycopg2
+import sys, json, os, re, psycopg2
+
+def slugify(text, max_len=40):
+    text = re.sub(r'[\u0610-\u061a\u064b-\u065f]', '', text or '')
+    text = re.sub(r'[^\u0621-\u063a\u0641-\u064a\w\s-]', '', text)
+    text = text.strip()
+    text = re.sub(r'\s+', '-', text)
+    text = re.sub(r'-+', '-', text)
+    return text[:max_len].rstrip('-')
+
 
 db_url = os.environ.get('DATABASE_URL')
 path = sys.argv[1]
@@ -190,7 +208,8 @@ for i, row in enumerate(rows):
 
         cur.execute("SELECT COALESCE(MAX(id),0)+1 FROM articles")
         new_id = cur.fetchone()[0]
-        slug = f"fatwa-{new_id}"
+        prefix = slugify(question)
+        slug = f"{new_id}-{prefix}" if prefix else f"fatwa-{new_id}"
         cur.execute(
             "INSERT INTO articles (id,question,answer,sources,category_id,slug,is_published,is_disabled,created_at,updated_at) VALUES (%s,%s,%s,%s,%s,%s,true,false,NOW(),NOW()) ON CONFLICT (id) DO NOTHING",
             (new_id, question, answer, sources, cat_id, slug)

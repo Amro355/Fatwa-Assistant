@@ -13,7 +13,20 @@ if not DATABASE_URL:
     print("ERROR: DATABASE_URL not set")
     sys.exit(1)
 
-def make_slug(prefix, id_):
+def slugify_text(text, max_len=40):
+    import unicodedata
+    text = re.sub(r'[\u0610-\u061A\u064B-\u065F]', '', text or '')
+    text = re.sub(r'[^\u0621-\u063A\u0641-\u064A\w\s-]', '', text)
+    text = text.strip()
+    text = re.sub(r'\s+', '-', text)
+    text = re.sub(r'-+', '-', text)
+    return text[:max_len].rstrip('-')
+
+def make_slug(prefix, id_, title=None):
+    if title:
+        part = slugify_text(title)
+        if part:
+            return f"{id_}-{part}"
     return f"{prefix}-{id_}"
 
 def compute_level(id_, parent_map):
@@ -73,7 +86,7 @@ for t in terms:
             """INSERT INTO categories (id, title, parent_id, level, sort_order, slug)
                VALUES (%s, %s, %s, %s, %s, %s)
                ON CONFLICT (id) DO NOTHING""",
-            (t["id"], t["title"].strip(), parent_id, level, 0, make_slug("cat", t["id"]))
+            (t["id"], t["title"].strip(), parent_id, level, 0, make_slug("cat", t["id"], t["title"].strip()))
         )
         if pg_cur.rowcount > 0:
             cat_inserted += 1
@@ -124,7 +137,7 @@ for a in articles:
                ON CONFLICT (id) DO NOTHING""",
             (a["id"], title.strip(), content.strip(), category_id,
              a["footer"].strip() if a["footer"] else None,
-             make_slug("fatwa", a["id"]))
+             make_slug("fatwa", a["id"], title.strip()))
         )
         if pg_cur.rowcount > 0:
             art_inserted += 1
@@ -166,7 +179,7 @@ for r in research_docs:
                ON CONFLICT (id) DO NOTHING""",
             (r["id"], r["title"].strip(), content.strip(),
              r["footer"].strip() if r["footer"] else None,
-             make_slug("research", r["id"]))
+             make_slug("research", r["id"], r["title"].strip()))
         )
         if pg_cur.rowcount > 0:
             res_inserted += 1

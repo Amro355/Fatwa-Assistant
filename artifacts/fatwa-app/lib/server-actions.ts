@@ -12,6 +12,17 @@ import {
 import { isAdminAuthenticated } from "./auth";
 import { db, articlesTable, categoriesTable, settingsTable, eq, sql } from "./db";
 
+function slugify(text: string, maxLen = 40): string {
+  return text
+    .replace(/[\u0610-\u061A\u064B-\u065F]/g, "")
+    .replace(/[^\u0621-\u063A\u0641-\u064A\w\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .slice(0, maxLen)
+    .replace(/-$/, "");
+}
+
 export async function submitReportAction(articleId: number, reason: string): Promise<{ success: boolean; error?: string }> {
   if (!articleId || !reason?.trim()) {
     return { success: false, error: "بيانات غير صحيحة" };
@@ -102,7 +113,8 @@ export async function createArticleAction(formData: FormData): Promise<{ success
   try {
     const [{ maxId }] = await db.select({ maxId: sql<number>`coalesce(max(id), 0)` }).from(articlesTable);
     const newId = (maxId ?? 0) + 1;
-    const slug = `fatwa-${newId}`;
+    const prefix = slugify(question, 40);
+    const slug = prefix ? `${newId}-${prefix}` : `fatwa-${newId}`;
 
     await db.insert(articlesTable).values({
       id: newId,
@@ -180,7 +192,8 @@ export async function createCategoryAction(formData: FormData): Promise<{ succes
   try {
     const [{ maxId }] = await db.select({ maxId: sql<number>`coalesce(max(id), 0)` }).from(categoriesTable);
     const newId = (maxId ?? 0) + 1;
-    const slug = `cat-${newId}`;
+    const prefix = slugify(title, 40);
+    const slug = prefix ? `${newId}-${prefix}` : `cat-${newId}`;
 
     await db.insert(categoriesTable).values({
       id: newId,

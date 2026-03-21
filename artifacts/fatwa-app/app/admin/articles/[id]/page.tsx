@@ -56,7 +56,6 @@ export default async function EditArticlePage({ params }: Props) {
           <button
             type="submit"
             className="px-4 py-2 text-sm border border-destructive text-destructive rounded-lg hover:bg-destructive/10 transition-colors"
-            onClick={() => {}}
           >
             حذف الفتوى
           </button>
