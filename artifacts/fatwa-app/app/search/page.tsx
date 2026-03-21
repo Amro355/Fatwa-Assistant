@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { searchArticles } from "@/lib/queries";
 import Link from "next/link";
 import { Search, FileText } from "lucide-react";

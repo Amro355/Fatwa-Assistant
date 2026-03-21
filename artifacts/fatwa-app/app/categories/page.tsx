@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { getCategories } from "@/lib/queries";
 import Link from "next/link";
 import { BookOpen, ChevronLeft } from "lucide-react";

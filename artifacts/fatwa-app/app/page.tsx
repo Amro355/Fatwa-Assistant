@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
 import { getStats, getCategories, getArticles, getSettings } from "@/lib/queries";
 import { BookOpen, Search, Tag, FileText, ChevronLeft } from "lucide-react";

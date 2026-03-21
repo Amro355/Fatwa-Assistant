@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { getResearchDocuments } from "@/lib/queries";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
