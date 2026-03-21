@@ -1,29 +1,15 @@
-import { isAdminAuthenticated } from "@/lib/auth";
-import { redirect } from "next/navigation";
-import { getStats, getSettings } from "@/lib/queries";
+import { getStats } from "@/lib/queries";
 import Link from "next/link";
-import { adminLogout } from "@/lib/actions";
-import { BookOpen, Tag, FileText, Settings, LogOut, Database, Flag, FolderTree } from "lucide-react";
+import { BookOpen, Tag, FileText, Settings, Database, Flag, FolderTree } from "lucide-react";
 
 export default async function AdminDashboard() {
-  const isAuth = await isAdminAuthenticated();
-  if (!isAuth) redirect("/admin/login");
-
-  const [stats, settings] = await Promise.all([getStats(), getSettings()]);
+  const stats = await getStats();
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
-      <div className="flex items-center justify-between mb-8">
-        <div>
-          <h1 className="text-3xl font-bold">لوحة الإدارة</h1>
-          <p className="text-muted-foreground mt-1">مرحباً بك في لوحة تحكم الموسوعة</p>
-        </div>
-        <form action={adminLogout}>
-          <button type="submit" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-destructive transition-colors border border-border rounded-lg px-4 py-2">
-            <LogOut className="w-4 h-4" />
-            تسجيل الخروج
-          </button>
-        </form>
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold">لوحة الإدارة</h1>
+        <p className="text-muted-foreground mt-1">مرحباً بك في لوحة تحكم الموسوعة</p>
       </div>
 
       {/* Stats */}

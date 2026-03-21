@@ -35,7 +35,22 @@ interface ResearchRow {
   footer: string | null;
 }
 
-function makeSlug(prefix: string, id: number): string {
+function slugifyText(text: string, maxLen = 40): string {
+  return text
+    .replace(/[\u0610-\u061A\u064B-\u065F]/g, "")
+    .replace(/[^\u0621-\u063A\u0641-\u064A\w\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .slice(0, maxLen)
+    .replace(/-$/, "");
+}
+
+function makeSlug(prefix: string, id: number, title?: string | null): string {
+  if (title) {
+    const part = slugifyText(title);
+    if (part) return `${id}-${part}`;
+  }
   return `${prefix}-${id}`;
 }
 
@@ -88,7 +103,7 @@ async function main() {
       parentId: term.parent === 0 ? null : term.parent,
       level,
       sortOrder: term.list ?? 0,
-      slug: makeSlug("cat", term.id),
+      slug: makeSlug("cat", term.id, term.title),
     });
   }
 
@@ -145,7 +160,7 @@ async function main() {
       answer: (art.content ?? "").trim() || "",
       categoryId: catId,
       sources: art.footer ? String(art.footer).trim() || null : null,
-      slug: makeSlug("fatwa", art.id),
+      slug: makeSlug("fatwa", art.id, art.title),
       isPublished: true,
       isDisabled: false,
     });
@@ -195,7 +210,7 @@ async function main() {
         title: res.title.trim(),
         content: res.descrption.trim(),
         sources: res.footer?.trim() || null,
-        slug: makeSlug("research", res.id!),
+        slug: makeSlug("research", res.id!, res.title),
       });
       resInserted++;
     } catch (e: unknown) {

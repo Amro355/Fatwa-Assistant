@@ -4,7 +4,7 @@
 type AppRoutes = "/" | "/about" | "/admin" | "/admin/articles" | "/admin/articles/[id]" | "/admin/articles/new" | "/admin/categories" | "/admin/categories/[id]" | "/admin/categories/new" | "/admin/import" | "/admin/login" | "/admin/reports" | "/admin/settings" | "/categories" | "/categories/[slug]" | "/contact" | "/fatwas" | "/fatwas/[slug]" | "/favorites" | "/research" | "/research/[slug]" | "/search"
 type AppRouteHandlerRoutes = "/api/admin/import"
 type PageRoutes = never
-type LayoutRoutes = "/"
+type LayoutRoutes = "/" | "/admin"
 type RedirectRoutes = never
 type RewriteRoutes = never
 type Routes = AppRoutes | PageRoutes | LayoutRoutes | RedirectRoutes | RewriteRoutes | AppRouteHandlerRoutes
@@ -41,6 +41,7 @@ export type ParamsOf<Route extends Routes> = ParamMap[Route]
 
 interface LayoutSlotMap {
   "/": never
+  "/admin": never
 }
 
 

@@ -58,12 +58,20 @@ export async function searchArticles(query: string, limit = 20, offset = 0) {
   if (!trimmed) return { articles: [], total: 0 };
 
   const words = trimmed.split(/\s+/).filter(Boolean);
-  const tsQueryStr = words.map((w) => w.replace(/[!*:&|()]/g, "") + ":*").join(" & ");
+  const sanitizedWords = words
+    .map((w) => w.replace(/[!*:&|()'"\\]/g, "").trim())
+    .filter((w) => w.length > 0);
 
-  const ftsCondition = sql`to_tsvector('simple', coalesce(${articlesTable.question}, '') || ' ' || coalesce(${articlesTable.answer}, '')) @@ to_tsquery('simple', ${tsQueryStr})`;
   const ilikeCondition = ilike(articlesTable.question, `%${trimmed}%`);
 
-  const whereCondition = and(publicArticleCondition, or(ftsCondition, ilikeCondition));
+  let whereCondition;
+  if (sanitizedWords.length > 0) {
+    const tsQueryStr = sanitizedWords.map((w) => w + ":*").join(" & ");
+    const ftsCondition = sql`to_tsvector('simple', coalesce(${articlesTable.question}, '') || ' ' || coalesce(${articlesTable.answer}, '')) @@ to_tsquery('simple', ${tsQueryStr})`;
+    whereCondition = and(publicArticleCondition, or(ftsCondition, ilikeCondition));
+  } else {
+    whereCondition = and(publicArticleCondition, ilikeCondition);
+  }
 
   const [articles, total] = await Promise.all([
     db.select().from(articlesTable).where(whereCondition).orderBy(desc(articlesTable.id)).limit(limit).offset(offset),
