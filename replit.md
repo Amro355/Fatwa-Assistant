@@ -21,14 +21,15 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server (port 8080)
+│   └── fatwa-app/          # Next.js 15 Arabic Islamic Fatwa App (port 24728)
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
 │   ├── api-zod/            # Generated Zod schemas from OpenAPI
 │   └── db/                 # Drizzle ORM schema + DB connection
 ├── scripts/                # Utility scripts (single workspace package)
-│   └── src/                # Individual .ts scripts, run via `pnpm --filter @workspace/scripts run <script>`
+│   └── src/                # Individual .ts scripts + import-sqlite.py
 ├── pnpm-workspace.yaml     # pnpm workspace (artifacts/*, lib/*, lib/integrations/*, scripts)
 ├── tsconfig.base.json      # Shared TS options (composite, bundler resolution, es2022)
 ├── tsconfig.json           # Root TS project references
@@ -91,6 +92,23 @@ Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used b
 
 Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
 
+### `artifacts/fatwa-app` (`@workspace/fatwa-app`)
+
+Next.js 15 App Router application — Arabic Islamic Fatwa Encyclopedia. Full-stack, no REST API; data reads directly from PostgreSQL via Drizzle ORM in Server Components.
+
+- `app/` — Next.js App Router pages (layout, home, categories, fatwas, research, search, admin)
+- `components/` — Shared React components (Header, Footer, Pagination)
+- `lib/db.ts` — Re-exports `@workspace/db` and drizzle-orm query helpers
+- `lib/queries.ts` — Server-side data query functions
+- `lib/actions.ts` — Server Actions for admin login/logout
+- `lib/auth.ts` — Admin cookie-based authentication
+- Font: Cairo (Google Fonts), RTL layout (dir="rtl", lang="ar")
+- Styling: Tailwind CSS v4 with Islamic green (#1b6b3a) primary color
+- Admin: `/admin` (protected by ADMIN_PASSWORD env var, default: admin123)
+- Data: 4,442 fatwas, 3,247 categories, 9 research documents imported from SQLite
+
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+
+- `src/import-sqlite.py` — Python3 script to import SQLite DB into PostgreSQL. Run: `python3 scripts/src/import-sqlite.py`
