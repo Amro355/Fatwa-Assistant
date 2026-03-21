@@ -7,6 +7,8 @@ import { execFile } from "child_process";
 import { promisify } from "util";
 import { tmpdir } from "os";
 
+export const maxDuration = 300;
+
 const execFileAsync = promisify(execFile);
 
 async function isAdmin(): Promise<boolean> {
@@ -265,7 +267,7 @@ export async function POST(request: NextRequest) {
       await writeFile(scriptPath, script);
 
       try {
-        const { stdout } = await execFileAsync("python3", [scriptPath, tmpPath], { timeout: 15000 });
+        const { stdout } = await execFileAsync("python3", [scriptPath, tmpPath], { timeout: 60000 });
         const data = JSON.parse(stdout);
         await unlink(scriptPath).catch(() => {});
         await unlink(tmpPath).catch(() => {});
@@ -283,9 +285,9 @@ export async function POST(request: NextRequest) {
         const env = { ...process.env, IMPORT_DB_PATH: tmpPath };
         try {
           const { stdout, stderr } = await execFileAsync("python3", [scriptPath], {
-            timeout: 120000,
+            timeout: 600000,
             env,
-            maxBuffer: 10 * 1024 * 1024,
+            maxBuffer: 50 * 1024 * 1024,
           });
           await unlink(tmpPath).catch(() => {});
           const lines = (stdout + stderr).split("\n").filter(Boolean);
@@ -309,7 +311,7 @@ export async function POST(request: NextRequest) {
           const { stdout, stderr } = await execFileAsync(
             "python3",
             [scriptPath, tmpPath, JSON.stringify(mapping)],
-            { timeout: 120000, env: process.env, maxBuffer: 10 * 1024 * 1024 }
+            { timeout: 600000, env: process.env, maxBuffer: 50 * 1024 * 1024 }
           );
           await unlink(scriptPath).catch(() => {});
           await unlink(tmpPath).catch(() => {});

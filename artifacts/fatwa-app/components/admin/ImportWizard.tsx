@@ -64,7 +64,7 @@ export default function ImportWizard() {
     const fd = new FormData();
     fd.append("file", file);
     try {
-      const res = await fetch("/api/admin/import?action=preview", { method: "POST", body: fd });
+      const res = await fetch("/admin/import-upload?action=preview", { method: "POST", body: fd });
       const data = await res.json();
       if (!res.ok || !data.success) {
         setError(data.error ?? "فشل قراءة الملف");
@@ -108,7 +108,7 @@ export default function ImportWizard() {
       fd.append("mapping", JSON.stringify(mapping));
     }
     try {
-      const res = await fetch("/api/admin/import?action=import", { method: "POST", body: fd });
+      const res = await fetch("/admin/import-upload?action=import", { method: "POST", body: fd });
       const data = await res.json();
       if (!res.ok || !data.success) {
         setError(data.error ?? "فشل الاستيراد");
@@ -346,8 +346,9 @@ export default function ImportWizard() {
       {step === "importing" && (
         <div className="text-center py-16">
           <Loader2 className="w-10 h-10 text-primary animate-spin mx-auto mb-4" />
-          <p className="text-foreground font-medium">جارٍ الاستيراد...</p>
-          <p className="text-muted-foreground text-sm mt-1">قد يستغرق هذا بضع دقائق</p>
+          <p className="text-foreground font-medium text-lg">جارٍ الاستيراد...</p>
+          <p className="text-muted-foreground text-sm mt-2">قد يستغرق الاستيراد من 2 إلى 10 دقائق حسب حجم قاعدة البيانات</p>
+          <p className="text-muted-foreground text-sm mt-1">يرجى عدم إغلاق الصفحة أو النقر على أي شيء</p>
         </div>
       )}
 
