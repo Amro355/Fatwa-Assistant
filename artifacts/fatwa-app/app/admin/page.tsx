@@ -1,9 +1,11 @@
 import { getStats } from "@/lib/queries";
 import Link from "next/link";
 import { BookOpen, Tag, FileText, Settings, Database, Flag, FolderTree } from "lucide-react";
+import SeedButton from "@/components/admin/SeedButton";
 
 export default async function AdminDashboard() {
   const stats = await getStats();
+  const isEmpty = Number(stats.articles) === 0;
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
@@ -11,6 +13,8 @@ export default async function AdminDashboard() {
         <h1 className="text-3xl font-bold">لوحة الإدارة</h1>
         <p className="text-muted-foreground mt-1">مرحباً بك في لوحة تحكم الموسوعة</p>
       </div>
+
+      {isEmpty && <SeedButton />}
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4 mb-10">

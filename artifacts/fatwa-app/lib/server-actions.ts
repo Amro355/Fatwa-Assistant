@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import path from "path";
 import {
   submitReport,
   toggleArticleDisabled,
@@ -10,7 +11,7 @@ import {
   getArticlesByIds,
 } from "./queries";
 import { isAdminAuthenticated } from "./auth";
-import { db, articlesTable, categoriesTable, settingsTable, eq, sql } from "./db";
+import { db, articlesTable, categoriesTable, settingsTable, eq, sql, count } from "./db";
 
 function slugify(text: string, maxLen = 40): string {
   return text
@@ -226,5 +227,69 @@ export async function updateCategoryAction(id: number, formData: FormData): Prom
     return { success: true };
   } catch {
     return { success: false, error: "حدث خطأ أثناء الحفظ" };
+  }
+}
+
+async function readGzip(filePath: string): Promise<string> {
+  const { createGunzip } = await import("zlib");
+  const { createReadStream } = await import("fs");
+  return new Promise<string>((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    createReadStream(filePath)
+      .pipe(createGunzip())
+      .on("data", (c: Buffer) => chunks.push(c))
+      .on("end", () => resolve(Buffer.concat(chunks).toString("utf8")))
+      .on("error", reject);
+  });
+}
+
+export async function seedDatabaseAction(): Promise<{ success: boolean; message: string }> {
+  const isAdmin = await isAdminAuthenticated();
+  if (!isAdmin) return { success: false, message: "غير مصرح" };
+
+  const [countResult] = await db.select({ c: count() }).from(articlesTable);
+  if ((countResult?.c ?? 0) > 0) {
+    return { success: true, message: `قاعدة البيانات تحتوي بالفعل على ${Number(countResult?.c).toLocaleString("ar-SA")} فتوى` };
+  }
+
+  const { Pool } = await import("pg");
+  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  const seedDir = path.join(process.cwd(), "seed");
+
+  const files: Array<{ file: string; label: string; table: string }> = [
+    { file: "settings.sql.gz", label: "الإعدادات", table: "settings" },
+    { file: "categories.sql.gz", label: "التصنيفات", table: "categories" },
+    { file: "research.sql.gz", label: "الأبحاث", table: "research_documents" },
+    { file: "articles.sql.gz", label: "الفتاوى", table: "articles" },
+  ];
+
+  const lines: string[] = [];
+
+  try {
+    for (const { file, label, table } of files) {
+      const filePath = path.join(seedDir, file);
+      const sqlContent = await readGzip(filePath);
+      const client = await pool.connect();
+      try {
+        await client.query("BEGIN");
+        await client.query(sqlContent);
+        await client.query("COMMIT");
+        const { rows } = await client.query(`SELECT COUNT(*) as c FROM ${table}`);
+        lines.push(`تم استيراد ${label}: ${Number(rows[0].c).toLocaleString("ar-SA")} سجل`);
+      } catch (e) {
+        await client.query("ROLLBACK");
+        throw e;
+      } finally {
+        client.release();
+      }
+    }
+    await pool.end();
+    revalidatePath("/");
+    revalidatePath("/admin");
+    return { success: true, message: lines.join("\n") };
+  } catch (e: unknown) {
+    await pool.end().catch(() => {});
+    const msg = e instanceof Error ? e.message : String(e);
+    return { success: false, message: `خطأ: ${msg}` };
   }
 }
