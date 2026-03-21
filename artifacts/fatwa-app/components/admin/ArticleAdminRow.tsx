@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Pencil } from "lucide-react";
 import { useState } from "react";
 import { toggleArticleAction } from "@/lib/server-actions";
 
@@ -56,6 +56,11 @@ export default function ArticleAdminRow({ article }: Props) {
         >
           <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-all ${isDisabled ? "right-0.5" : "left-0.5"}`} />
         </button>
+      </td>
+      <td className="px-4 py-3 text-center">
+        <Link href={`/admin/articles/${article.id}`} className="text-muted-foreground hover:text-primary mr-2">
+          <Pencil className="w-4 h-4 mx-auto" />
+        </Link>
       </td>
       <td className="px-4 py-3 text-center">
         <Link href={`/fatwas/${article.slug}`} target="_blank" className="text-muted-foreground hover:text-primary">

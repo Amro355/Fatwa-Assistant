@@ -1,7 +1,7 @@
 import { getAllArticlesAdmin } from "@/lib/queries";
 import ArticleAdminRow from "@/components/admin/ArticleAdminRow";
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Plus } from "lucide-react";
 
 interface Props {
   searchParams: Promise<{ q?: string; page?: string }>;
@@ -18,12 +18,21 @@ export default async function AdminArticlesPage({ searchParams }: Props) {
 
   return (
     <div>
-      <div className="flex items-center gap-3 mb-6">
-        <Link href="/admin" className="text-muted-foreground hover:text-primary">
-          <ChevronLeft className="w-4 h-4 rotate-180" />
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-3">
+          <Link href="/admin" className="text-muted-foreground hover:text-primary">
+            <ChevronLeft className="w-4 h-4 rotate-180" />
+          </Link>
+          <h1 className="text-2xl font-bold">إدارة الفتاوى</h1>
+          <span className="text-sm text-muted-foreground">({total.toLocaleString("ar")} فتوى)</span>
+        </div>
+        <Link
+          href="/admin/articles/new"
+          className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
+        >
+          <Plus className="w-4 h-4" />
+          فتوى جديدة
         </Link>
-        <h1 className="text-2xl font-bold">إدارة الفتاوى</h1>
-        <span className="text-sm text-muted-foreground">({total.toLocaleString("ar")} فتوى)</span>
       </div>
 
       <form method="GET" className="mb-6">
@@ -53,6 +62,7 @@ export default async function AdminArticlesPage({ searchParams }: Props) {
               <th className="text-right px-4 py-3 font-medium text-muted-foreground">السؤال</th>
               <th className="text-center px-4 py-3 font-medium text-muted-foreground w-24">منشور</th>
               <th className="text-center px-4 py-3 font-medium text-muted-foreground w-24">مخفي</th>
+              <th className="text-center px-4 py-3 font-medium text-muted-foreground w-24">تعديل</th>
               <th className="text-center px-4 py-3 font-medium text-muted-foreground w-24">عرض</th>
             </tr>
           </thead>

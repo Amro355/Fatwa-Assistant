@@ -3,10 +3,9 @@ import Link from "next/link";
 interface FooterProps {
   siteName: string;
   disclaimer?: string;
-  contact?: string;
 }
 
-export default function Footer({ siteName, disclaimer, contact }: FooterProps) {
+export default function Footer({ siteName, disclaimer }: FooterProps) {
   return (
     <footer className="bg-gray-900 text-white mt-16">
       <div className="max-w-6xl mx-auto px-4 py-10">
@@ -28,10 +27,7 @@ export default function Footer({ siteName, disclaimer, contact }: FooterProps) {
           </div>
           <div>
             <h3 className="font-bold text-lg mb-3">تواصل معنا</h3>
-            {contact && (
-              <p className="text-gray-400 text-sm">{contact}</p>
-            )}
-            <p className="text-gray-400 text-sm mt-2">
+            <p className="text-gray-400 text-sm">
               هذا الموقع للأغراض التعليمية والمعلوماتية فقط.
             </p>
           </div>

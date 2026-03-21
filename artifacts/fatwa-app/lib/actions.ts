@@ -4,19 +4,19 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createHash } from "crypto";
 
-export async function adminLogin(formData: FormData) {
+export async function adminLogin(formData: FormData): Promise<void> {
   const password = formData.get("password") as string;
 
   const adminPassword = process.env.ADMIN_PASSWORD;
   if (!adminPassword) {
-    return { error: "كلمة المرور للمسؤول غير مضبوطة. يرجى التواصل مع المسؤول التقني." };
+    redirect("/admin/login?error=1");
   }
 
   const hash = createHash("sha256").update(password).digest("hex");
   const expectedHash = createHash("sha256").update(adminPassword).digest("hex");
 
   if (hash !== expectedHash) {
-    return { error: "كلمة المرور غير صحيحة" };
+    redirect("/admin/login?error=2");
   }
 
   const cookieStore = await cookies();

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X, Search, BookOpen } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { ThemeToggle } from "./ThemeToggle";
 
 export default function Header({ siteName }: { siteName: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -50,6 +51,7 @@ export default function Header({ siteName }: { siteName: string }) {
             <Link href="/research" className="hover:text-accent transition-colors">الأبحاث</Link>
             <Link href="/favorites" className="hover:text-accent transition-colors">المفضلة</Link>
             <Link href="/about" className="hover:text-accent transition-colors">عن الموسوعة</Link>
+            <ThemeToggle />
           </nav>
 
           <button

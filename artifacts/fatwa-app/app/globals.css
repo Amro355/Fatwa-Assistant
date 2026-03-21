@@ -24,6 +24,18 @@
   --radius-lg: 0.5rem;
 }
 
+.dark {
+  --color-background: #0f1a14;
+  --color-foreground: #e8e0d0;
+  --color-muted: #1e2d22;
+  --color-muted-foreground: #9ca3a0;
+  --color-border: #2d4035;
+  --color-card: #172320;
+  --color-card-foreground: #e8e0d0;
+  --color-secondary: #1e2d22;
+  --color-secondary-foreground: #e8e0d0;
+}
+
 html {
   direction: rtl;
 }

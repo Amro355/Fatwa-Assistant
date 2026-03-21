@@ -4,7 +4,7 @@ import { eq, count, isNull } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { ChevronLeft, Trash2 } from "lucide-react";
+import { ChevronLeft, Trash2, Pencil, Plus } from "lucide-react";
 import { isAdminAuthenticated } from "@/lib/auth";
 
 async function deleteCategory(id: number): Promise<{ error?: string }> {
@@ -68,12 +68,21 @@ export default async function AdminCategoriesPage({ searchParams }: Props) {
 
   return (
     <div>
-      <div className="flex items-center gap-3 mb-6">
-        <Link href="/admin" className="text-muted-foreground hover:text-primary">
-          <ChevronLeft className="w-4 h-4 rotate-180" />
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-3">
+          <Link href="/admin" className="text-muted-foreground hover:text-primary">
+            <ChevronLeft className="w-4 h-4 rotate-180" />
+          </Link>
+          <h1 className="text-2xl font-bold">إدارة التصنيفات</h1>
+          <span className="text-sm text-muted-foreground">({total.toLocaleString("ar")} تصنيف رئيسي)</span>
+        </div>
+        <Link
+          href="/admin/categories/new"
+          className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
+        >
+          <Plus className="w-4 h-4" />
+          تصنيف جديد
         </Link>
-        <h1 className="text-2xl font-bold">إدارة التصنيفات</h1>
-        <span className="text-sm text-muted-foreground">({total.toLocaleString("ar")} تصنيف رئيسي)</span>
       </div>
 
       {error && (
@@ -89,6 +98,7 @@ export default async function AdminCategoriesPage({ searchParams }: Props) {
               <th className="text-right px-4 py-3 font-medium text-muted-foreground">اسم التصنيف</th>
               <th className="text-center px-4 py-3 font-medium text-muted-foreground w-32">الفتاوى المباشرة</th>
               <th className="text-center px-4 py-3 font-medium text-muted-foreground w-32">التصنيفات الفرعية</th>
+              <th className="text-center px-4 py-3 font-medium text-muted-foreground w-24">تعديل</th>
               <th className="text-center px-4 py-3 font-medium text-muted-foreground w-24">حذف</th>
             </tr>
           </thead>
@@ -106,6 +116,15 @@ export default async function AdminCategoriesPage({ searchParams }: Props) {
                   </td>
                   <td className="px-4 py-3 text-center text-muted-foreground">{Number(artCount).toLocaleString("ar-SA")}</td>
                   <td className="px-4 py-3 text-center text-muted-foreground">{Number(childCount).toLocaleString("ar-SA")}</td>
+                  <td className="px-4 py-3 text-center">
+                    <Link
+                      href={`/admin/categories/${cat.id}`}
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                      title="تعديل"
+                    >
+                      <Pencil className="w-4 h-4 mx-auto" />
+                    </Link>
+                  </td>
                   <td className="px-4 py-3 text-center">
                     {canDelete ? (
                       <form action={handleDelete}>

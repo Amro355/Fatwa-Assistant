@@ -1,38 +1,13 @@
 import { isAdminAuthenticated } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { getSettings } from "@/lib/queries";
-import { db, settingsTable } from "@/lib/db";
-import { eq } from "drizzle-orm";
 import Link from "next/link";
 import { ChevronLeft, Save } from "lucide-react";
-import { revalidatePath } from "next/cache";
 
-async function saveSettings(formData: FormData) {
+async function saveSettings(formData: FormData): Promise<void> {
   "use server";
-  const keys = [
-    "site_name",
-    "description",
-    "disclaimer",
-    "contact_email",
-    "contact_phone",
-    "contact_website",
-    "social_facebook",
-    "social_twitter",
-  ];
-  for (const key of keys) {
-    const value = formData.get(key) as string | null;
-    if (value !== null) {
-      const existing = await db.select().from(settingsTable).where(eq(settingsTable.key, key)).limit(1);
-      if (existing.length > 0) {
-        await db.update(settingsTable).set({ value, updatedAt: new Date() }).where(eq(settingsTable.key, key));
-      } else {
-        await db.insert(settingsTable).values({ key, value });
-      }
-    }
-  }
-  revalidatePath("/");
-  revalidatePath("/admin/settings");
-  revalidatePath("/contact");
+  const { saveSettingsAction } = await import("@/lib/server-actions");
+  await saveSettingsAction(formData);
 }
 
 export default async function AdminSettingsPage() {

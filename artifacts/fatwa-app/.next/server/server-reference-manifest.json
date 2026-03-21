@@ -1,32 +1,5 @@
 {
-  "node": {
-    "00fcc176cbeb2740a3dec8d3b49bbb4a441a74d354": {
-      "workers": {
-        "app/admin/login/page": {
-          "moduleId": "(rsc)/../../node_modules/.pnpm/next@15.5.14_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fhome%2Frunner%2Fworkspace%2Fartifacts%2Ffatwa-app%2Flib%2Factions.ts%22%2C%5B%7B%22id%22%3A%2200fcc176cbeb2740a3dec8d3b49bbb4a441a74d354%22%2C%22exportedName%22%3A%22adminLogout%22%2C%22filename%22%3A%22lib%2Factions.ts%22%7D%2C%7B%22id%22%3A%2240e2f1d5cf834e79105b7bbd12b221c68c051b2af0%22%2C%22exportedName%22%3A%22adminLogin%22%2C%22filename%22%3A%22lib%2Factions.ts%22%7D%5D%5D%5D&__client_imported__=!",
-          "async": false
-        }
-      },
-      "layer": {
-        "app/admin/login/page": "rsc"
-      },
-      "filename": "lib/actions.ts",
-      "exportedName": "adminLogout"
-    },
-    "40e2f1d5cf834e79105b7bbd12b221c68c051b2af0": {
-      "workers": {
-        "app/admin/login/page": {
-          "moduleId": "(rsc)/../../node_modules/.pnpm/next@15.5.14_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2Fhome%2Frunner%2Fworkspace%2Fartifacts%2Ffatwa-app%2Flib%2Factions.ts%22%2C%5B%7B%22id%22%3A%2200fcc176cbeb2740a3dec8d3b49bbb4a441a74d354%22%2C%22exportedName%22%3A%22adminLogout%22%2C%22filename%22%3A%22lib%2Factions.ts%22%7D%2C%7B%22id%22%3A%2240e2f1d5cf834e79105b7bbd12b221c68c051b2af0%22%2C%22exportedName%22%3A%22adminLogin%22%2C%22filename%22%3A%22lib%2Factions.ts%22%7D%5D%5D%5D&__client_imported__=!",
-          "async": false
-        }
-      },
-      "layer": {
-        "app/admin/login/page": "rsc"
-      },
-      "filename": "lib/actions.ts",
-      "exportedName": "adminLogin"
-    }
-  },
+  "node": {},
   "edge": {},
-  "encryptionKey": "a4M5ESnAyTcCJNclUzTlhaX/JN8lof1B9Mc3BfVW7X8="
+  "encryptionKey": "572JJ8ve7uq4gAmk/gcsOUaI/K7Emx/aAm9unNCsjSY="
 }
