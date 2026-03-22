@@ -1,3 +1,8 @@
+/* Load Scheherazade New directly from Google Fonts CDN.
+   This ensures ALL Arabic unicode ranges (incl. U+FDFA ﷺ, U+FB50-U+FDFF) are available
+   via the CDN's native unicode-range splitting — bypassing next/font subset limitations. */
+@import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap');
+
 @import "tailwindcss";
 
 @theme inline {
@@ -18,8 +23,7 @@
   --color-destructive-foreground: #ffffff;
   --color-ring: #1b6b3a;
 
-  --font-sans: var(--font-cairo), var(--font-scheherazade), "Tahoma", "Arial Unicode MS", serif;
-  --font-arabic-content: var(--font-scheherazade), var(--font-cairo), "Tahoma", "Arial Unicode MS", serif;
+  --font-sans: var(--font-cairo), "Scheherazade New", "Tahoma", "Arial Unicode MS", serif;
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
@@ -55,7 +59,7 @@ html {
   .arabic-content,
   .fatwa-answer,
   .fatwa-question {
-    font-family: var(--font-arabic-content);
+    font-family: "Scheherazade New", var(--font-cairo), "Tahoma", "Arial Unicode MS", serif;
     line-height: 2;
   }
 }
