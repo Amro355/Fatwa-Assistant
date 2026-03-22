@@ -18,10 +18,10 @@ export default async function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-gradient-to-b from-primary to-green-800 text-white py-20 px-4">
+      <section className="bg-gradient-to-b from-primary to-green-800 text-white py-10 md:py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">{siteName}</h1>
-          <p className="text-xl text-white/80 mb-8">{siteDescription}</p>
+          <p className="text-lg md:text-xl text-white/80 mb-8">{siteDescription}</p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="/search"
@@ -43,18 +43,18 @@ export default async function HomePage() {
 
       {/* Stats */}
       <section className="bg-secondary border-b border-border">
-        <div className="max-w-6xl mx-auto px-4 py-8 grid grid-cols-3 gap-4 text-center">
-          <div>
-            <div className="text-3xl font-bold text-primary">{Number(stats.articles).toLocaleString("ar-SA")}</div>
-            <div className="text-muted-foreground text-sm mt-1">فتوى</div>
+        <div className="max-w-6xl mx-auto px-4 py-6 md:py-8 grid grid-cols-3 gap-2 text-center">
+          <div className="min-w-0">
+            <div className="text-2xl md:text-3xl font-bold text-primary">{Number(stats.articles).toLocaleString("ar-SA")}</div>
+            <div className="text-muted-foreground text-xs md:text-sm mt-1">فتوى</div>
           </div>
-          <div>
-            <div className="text-3xl font-bold text-primary">{Number(stats.categories).toLocaleString("ar-SA")}</div>
-            <div className="text-muted-foreground text-sm mt-1">تصنيف</div>
+          <div className="min-w-0">
+            <div className="text-2xl md:text-3xl font-bold text-primary">{Number(stats.categories).toLocaleString("ar-SA")}</div>
+            <div className="text-muted-foreground text-xs md:text-sm mt-1">تصنيف</div>
           </div>
-          <div>
-            <div className="text-3xl font-bold text-primary">{Number(stats.research).toLocaleString("ar-SA")}</div>
-            <div className="text-muted-foreground text-sm mt-1">بحث</div>
+          <div className="min-w-0">
+            <div className="text-2xl md:text-3xl font-bold text-primary">{Number(stats.research).toLocaleString("ar-SA")}</div>
+            <div className="text-muted-foreground text-xs md:text-sm mt-1">بحث</div>
           </div>
         </div>
       </section>

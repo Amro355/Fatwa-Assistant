@@ -36,17 +36,21 @@ export default async function FatwaPage({ params }: PageProps) {
     <div className="max-w-4xl mx-auto px-4 py-8">
 
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-1 text-sm text-muted-foreground mb-6 flex-wrap">
-        <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
+      <nav className="flex items-center gap-1 text-sm text-muted-foreground mb-6 flex-wrap overflow-hidden">
+        <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1 shrink-0">
           <Home className="w-3.5 h-3.5" />
-          الرئيسية
+          <span className="hidden xs:inline">الرئيسية</span>
         </Link>
-        <ChevronLeft className="w-3.5 h-3.5 opacity-40" />
-        <Link href="/fatwas" className="hover:text-primary transition-colors">الفتاوى</Link>
+        <ChevronLeft className="w-3.5 h-3.5 opacity-40 shrink-0" />
+        <Link href="/fatwas" className="hover:text-primary transition-colors shrink-0">الفتاوى</Link>
         {breadcrumb.map((crumb) => (
           <span key={crumb.id} className="contents">
-            <ChevronLeft className="w-3.5 h-3.5 opacity-40" />
-            <Link href={`/categories/${crumb.slug}`} className="hover:text-primary transition-colors">
+            <ChevronLeft className="w-3.5 h-3.5 opacity-40 shrink-0" />
+            <Link
+              href={`/categories/${crumb.slug}`}
+              className="hover:text-primary transition-colors max-w-[100px] sm:max-w-[160px] truncate"
+              title={crumb.title}
+            >
               {crumb.title}
             </Link>
           </span>

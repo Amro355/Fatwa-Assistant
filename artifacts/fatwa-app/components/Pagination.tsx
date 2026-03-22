@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronRight, ChevronLeft } from "lucide-react";
 
 interface PaginationProps {
@@ -20,18 +19,19 @@ export default function Pagination({ total, page, pageSize, basePath, queryParam
     return `${basePath}?${params.toString()}`;
   }
 
-  const pages = Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
-    if (totalPages <= 7) return i + 1;
-    if (page <= 4) return i + 1;
-    if (page >= totalPages - 3) return totalPages - 6 + i;
-    return page - 3 + i;
+  const maxPages = 5;
+  const pages = Array.from({ length: Math.min(totalPages, maxPages) }, (_, i) => {
+    if (totalPages <= maxPages) return i + 1;
+    if (page <= 3) return i + 1;
+    if (page >= totalPages - 2) return totalPages - (maxPages - 1) + i;
+    return page - 2 + i;
   });
 
   return (
-    <nav className="flex items-center justify-center gap-1 mt-8" aria-label="التنقل بين الصفحات">
+    <nav className="flex items-center justify-center gap-0.5 sm:gap-1 mt-8" aria-label="التنقل بين الصفحات">
       <a
         href={page > 1 ? buildUrl(page - 1) : undefined}
-        className={`p-2 rounded-lg border transition-colors ${
+        className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border transition-colors ${
           page <= 1
             ? "border-border text-muted-foreground cursor-not-allowed opacity-50"
             : "border-border hover:bg-muted text-foreground"
@@ -45,7 +45,7 @@ export default function Pagination({ total, page, pageSize, basePath, queryParam
         <a
           key={p}
           href={buildUrl(p)}
-          className={`w-9 h-9 flex items-center justify-center rounded-lg border text-sm font-medium transition-colors ${
+          className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border text-sm font-medium transition-colors ${
             p === page
               ? "bg-primary text-primary-foreground border-primary"
               : "border-border hover:bg-muted text-foreground"
@@ -58,7 +58,7 @@ export default function Pagination({ total, page, pageSize, basePath, queryParam
 
       <a
         href={page < totalPages ? buildUrl(page + 1) : undefined}
-        className={`p-2 rounded-lg border transition-colors ${
+        className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border transition-colors ${
           page >= totalPages
             ? "border-border text-muted-foreground cursor-not-allowed opacity-50"
             : "border-border hover:bg-muted text-foreground"

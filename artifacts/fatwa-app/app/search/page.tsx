@@ -37,10 +37,10 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           />
           <button
             type="submit"
-            className="bg-primary text-white px-6 py-3 rounded-xl font-medium hover:bg-primary/90 transition-colors flex items-center gap-2"
+            className="bg-primary text-white px-3 sm:px-6 py-3 rounded-xl font-medium hover:bg-primary/90 transition-colors flex items-center gap-2 shrink-0 min-w-[44px]"
           >
-            <Search className="w-4 h-4" />
-            بحث
+            <Search className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline">بحث</span>
           </button>
         </div>
       </form>

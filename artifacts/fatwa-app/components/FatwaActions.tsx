@@ -48,31 +48,44 @@ export default function FatwaActions({ articleId, question, answer }: Props) {
   };
 
   return (
-    <div className="flex items-center gap-3 flex-wrap">
+    <div className="flex items-center gap-2 flex-wrap">
       <button
         onClick={handleCopy}
-        className="flex items-center gap-2 px-4 py-2 text-sm rounded-lg border border-border hover:bg-muted transition-colors"
+        className="flex items-center gap-2 min-w-[44px] min-h-[44px] px-3 sm:px-4 py-2 text-sm rounded-lg border border-border hover:bg-muted transition-colors"
+        title="نسخ الفتوى"
       >
-        <Copy className="w-4 h-4" />
-        {copied ? "تم النسخ!" : "نسخ الفتوى"}
+        <Copy className="w-4 h-4 shrink-0" />
+        <span className="hidden sm:inline">
+          {copied ? "تم النسخ!" : "نسخ الفتوى"}
+        </span>
+        {copied && <span className="sm:hidden text-xs">✓</span>}
       </button>
+
       <button
         onClick={handleShare}
-        className="flex items-center gap-2 px-4 py-2 text-sm rounded-lg border border-border hover:bg-muted transition-colors"
+        className="flex items-center gap-2 min-w-[44px] min-h-[44px] px-3 sm:px-4 py-2 text-sm rounded-lg border border-border hover:bg-muted transition-colors"
+        title="مشاركة"
       >
-        <Share2 className="w-4 h-4" />
-        {shared ? "تم النسخ!" : "مشاركة"}
+        <Share2 className="w-4 h-4 shrink-0" />
+        <span className="hidden sm:inline">
+          {shared ? "تم النسخ!" : "مشاركة"}
+        </span>
+        {shared && <span className="sm:hidden text-xs">✓</span>}
       </button>
+
       <button
         onClick={handleFavorite}
-        className={`flex items-center gap-2 px-4 py-2 text-sm rounded-lg border transition-colors ${
+        className={`flex items-center gap-2 min-w-[44px] min-h-[44px] px-3 sm:px-4 py-2 text-sm rounded-lg border transition-colors ${
           isFavorite
             ? "border-red-400 bg-red-50 text-red-600 dark:bg-red-950 dark:text-red-400"
             : "border-border hover:bg-muted"
         }`}
+        title={isFavorite ? "محفوظ في المفضلة" : "حفظ في المفضلة"}
       >
-        <Heart className={`w-4 h-4 ${isFavorite ? "fill-current" : ""}`} />
-        {isFavorite ? "محفوظ في المفضلة" : "حفظ في المفضلة"}
+        <Heart className={`w-4 h-4 shrink-0 ${isFavorite ? "fill-current" : ""}`} />
+        <span className="hidden sm:inline">
+          {isFavorite ? "محفوظ في المفضلة" : "حفظ في المفضلة"}
+        </span>
       </button>
     </div>
   );

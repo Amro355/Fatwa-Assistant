@@ -79,14 +79,18 @@ export default function Header({ siteName }: { siteName: string }) {
                 </button>
               </div>
             </form>
-            <nav className="flex flex-col gap-2 text-sm font-medium">
-              <Link href="/" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">الرئيسية</Link>
-              <Link href="/categories" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">التصنيفات</Link>
-              <Link href="/search" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">البحث</Link>
-              <Link href="/research" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">الأبحاث</Link>
-              <Link href="/favorites" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">المفضلة</Link>
-              <Link href="/about" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">عن الموسوعة</Link>
-              <Link href="/contact" onClick={() => setMenuOpen(false)} className="py-2 hover:text-accent">تواصل معنا</Link>
+            <nav className="flex flex-col gap-1 text-sm font-medium">
+              <Link href="/" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">الرئيسية</Link>
+              <Link href="/categories" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">التصنيفات</Link>
+              <Link href="/search" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">البحث</Link>
+              <Link href="/research" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">الأبحاث</Link>
+              <Link href="/favorites" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">المفضلة</Link>
+              <Link href="/about" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">عن الموسوعة</Link>
+              <Link href="/contact" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">تواصل معنا</Link>
+              <div className="pt-2 flex items-center justify-between">
+                <span className="text-white/70 text-xs">تغيير المظهر</span>
+                <ThemeToggle />
+              </div>
             </nav>
           </div>
         )}
