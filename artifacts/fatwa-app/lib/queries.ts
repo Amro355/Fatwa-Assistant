@@ -81,6 +81,70 @@ export async function searchArticles(query: string, limit = 20, offset = 0) {
   return { articles, total: total[0]?.count ?? 0 };
 }
 
+export type SearchScope = "all" | "title" | "question" | "answer" | "category" | "sources";
+
+export async function searchArticlesScoped(
+  query: string,
+  scope: SearchScope = "all",
+  limit = 20,
+  offset = 0,
+) {
+  const trimmed = query.trim();
+  if (!trimmed) return { articles: [], total: 0 };
+
+  const pattern = `%${trimmed}%`;
+
+  let fieldCondition;
+
+  if (scope === "title" || scope === "question") {
+    // The question field serves as both title and question in this schema
+    fieldCondition = ilike(articlesTable.question, pattern);
+  } else if (scope === "answer") {
+    fieldCondition = ilike(articlesTable.answer, pattern);
+  } else if (scope === "sources") {
+    fieldCondition = sql`coalesce(${articlesTable.sources}, '') ILIKE ${pattern}`;
+  } else if (scope === "category") {
+    // Articles whose category name matches the query
+    fieldCondition = sql`${articlesTable.categoryId} IN (
+      SELECT id FROM categories WHERE title ILIKE ${pattern}
+    )`;
+  } else {
+    // "all" — FTS + ILIKE across question, answer, sources, and category names
+    const words = trimmed.split(/\s+/).filter(Boolean);
+    const sanitized = words
+      .map((w) => w.replace(/[!*:&|()'"\\]/g, "").trim())
+      .filter((w) => w.length > 0);
+
+    const ilikeOr = or(
+      ilike(articlesTable.question, pattern),
+      ilike(articlesTable.answer, pattern),
+      sql`coalesce(${articlesTable.sources}, '') ILIKE ${pattern}`,
+      sql`${articlesTable.categoryId} IN (SELECT id FROM categories WHERE title ILIKE ${pattern})`,
+    );
+
+    if (sanitized.length > 0) {
+      const tsQueryStr = sanitized.map((w) => w + ":*").join(" & ");
+      const ftsCondition = sql`to_tsvector('simple', coalesce(${articlesTable.question}, '') || ' ' || coalesce(${articlesTable.answer}, '')) @@ to_tsquery('simple', ${tsQueryStr})`;
+      fieldCondition = or(ftsCondition, ilikeOr);
+    } else {
+      fieldCondition = ilikeOr;
+    }
+  }
+
+  const whereCondition = and(publicArticleCondition, fieldCondition);
+
+  const [articles, total] = await Promise.all([
+    db.select().from(articlesTable)
+      .where(whereCondition)
+      .orderBy(desc(articlesTable.id))
+      .limit(limit)
+      .offset(offset),
+    db.select({ count: count() }).from(articlesTable).where(whereCondition),
+  ]);
+
+  return { articles, total: total[0]?.count ?? 0 };
+}
+
 export async function getArticlesByIds(ids: number[]) {
   if (ids.length === 0) return [];
   return db.select().from(articlesTable).where(
