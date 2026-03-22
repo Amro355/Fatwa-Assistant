@@ -31,7 +31,7 @@ export default function Pagination({ total, page, pageSize, basePath, queryParam
     <nav className="flex items-center justify-center gap-0.5 sm:gap-1 mt-8" aria-label="التنقل بين الصفحات">
       <a
         href={page > 1 ? buildUrl(page - 1) : undefined}
-        className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border transition-colors ${
+        className={`w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border transition-colors ${
           page <= 1
             ? "border-border text-muted-foreground cursor-not-allowed opacity-50"
             : "border-border hover:bg-muted text-foreground"
@@ -45,7 +45,7 @@ export default function Pagination({ total, page, pageSize, basePath, queryParam
         <a
           key={p}
           href={buildUrl(p)}
-          className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border text-sm font-medium transition-colors ${
+          className={`w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border text-sm font-medium transition-colors ${
             p === page
               ? "bg-primary text-primary-foreground border-primary"
               : "border-border hover:bg-muted text-foreground"
@@ -58,7 +58,7 @@ export default function Pagination({ total, page, pageSize, basePath, queryParam
 
       <a
         href={page < totalPages ? buildUrl(page + 1) : undefined}
-        className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border transition-colors ${
+        className={`w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg border transition-colors ${
           page >= totalPages
             ? "border-border text-muted-foreground cursor-not-allowed opacity-50"
             : "border-border hover:bg-muted text-foreground"

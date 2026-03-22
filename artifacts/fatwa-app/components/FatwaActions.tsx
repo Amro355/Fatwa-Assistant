@@ -67,10 +67,7 @@ export default function FatwaActions({ articleId, question, answer }: Props) {
         title="مشاركة"
       >
         <Share2 className="w-4 h-4 shrink-0" />
-        <span className="hidden sm:inline">
-          {shared ? "تم النسخ!" : "مشاركة"}
-        </span>
-        {shared && <span className="sm:hidden text-xs">✓</span>}
+        {shared ? "تم النسخ!" : "مشاركة"}
       </button>
 
       <button

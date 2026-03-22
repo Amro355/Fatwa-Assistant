@@ -48,7 +48,7 @@ export default async function FatwaPage({ params }: PageProps) {
             <ChevronLeft className="w-3.5 h-3.5 opacity-40 shrink-0" />
             <Link
               href={`/categories/${crumb.slug}`}
-              className="hover:text-primary transition-colors max-w-[100px] sm:max-w-[160px] truncate"
+              className="hover:text-primary transition-colors max-w-[120px] truncate"
               title={crumb.title}
             >
               {crumb.title}

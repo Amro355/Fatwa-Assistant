@@ -537,6 +537,9 @@
   .max-w-\[100px\] {
     max-width: 100px;
   }
+  .max-w-\[120px\] {
+    max-width: 120px;
+  }
   .max-w-md {
     max-width: var(--container-md);
   }
@@ -1645,9 +1648,19 @@
       display: inline;
     }
   }
+  .sm\:h-9 {
+    @media (width >= 40rem) {
+      height: calc(var(--spacing) * 9);
+    }
+  }
   .sm\:h-10 {
     @media (width >= 40rem) {
       height: calc(var(--spacing) * 10);
+    }
+  }
+  .sm\:w-9 {
+    @media (width >= 40rem) {
+      width: calc(var(--spacing) * 9);
     }
   }
   .sm\:w-10 {
