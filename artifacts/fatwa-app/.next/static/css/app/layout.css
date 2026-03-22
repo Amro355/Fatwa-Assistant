@@ -86,7 +86,7 @@
     --animate-spin: spin 1s linear infinite;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    --default-font-family: var(--font-cairo), "Scheherazade New", "Tahoma", "Arial Unicode MS", serif;
+    --default-font-family: var(--font-scheherazade), var(--font-cairo), "Tahoma", "Arial Unicode MS", serif;
     --default-mono-font-family: var(--font-mono);
   }
 }
@@ -924,7 +924,7 @@
     font-family: var(--font-mono);
   }
   .font-sans {
-    font-family: var(--font-cairo), "Scheherazade New", "Tahoma", "Arial Unicode MS", serif;
+    font-family: var(--font-scheherazade), var(--font-cairo), "Tahoma", "Arial Unicode MS", serif;
   }
   .text-2xl {
     font-size: var(--text-2xl);
@@ -1485,26 +1485,6 @@
     }
   }
 }
-@font-face {
-  font-family: 'Scheherazade New';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/scheherazade-400.woff2') format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1,
-    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41,
-    U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: 'Scheherazade New';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/scheherazade-700.woff2') format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1,
-    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41,
-    U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
 .dark {
   --color-background: #0f1a14;
   --color-foreground: #e8e0d0;
@@ -1522,7 +1502,7 @@ html {
 @layer base {
   body {
     background-color: #fdfcf7;
-    font-family: var(--font-cairo), "Scheherazade New", "Tahoma", "Arial Unicode MS", serif;
+    font-family: var(--font-scheherazade), var(--font-cairo), "Tahoma", "Arial Unicode MS", serif;
     color: #1a1a1a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -1536,7 +1516,7 @@ html {
   .arabic-content,
   .fatwa-answer,
   .fatwa-question {
-    font-family: "Scheherazade New", var(--font-cairo), "Tahoma", "Arial Unicode MS", serif;
+    font-family: var(--font-scheherazade), var(--font-cairo), "Tahoma", "Arial Unicode MS", serif;
     line-height: 2;
   }
 }
@@ -1756,5 +1736,27 @@ html {
 }@font-face {font-family: 'Cairo Fallback';src: local("Arial");ascent-override: 137.65%;descent-override: 60.32%;line-gap-override: 0.00%;size-adjust: 94.66%
 }.__className_45314e {font-family: 'Cairo', 'Cairo Fallback';font-style: normal
 }.__variable_45314e {--font-cairo: 'Cairo', 'Cairo Fallback'
+}
+
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ../../node_modules/.pnpm/next@15.5.14_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[3].use[1]!../../node_modules/.pnpm/next@15.5.14_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/dist/build/webpack/loaders/next-font-loader/index.js??ruleSet[1].rules[14].oneOf[3].use[2]!../../node_modules/.pnpm/next@15.5.14_react-dom@19.1.0_react@19.1.0__react@19.1.0/node_modules/next/font/local/target.css?{"path":"app/layout.tsx","import":"","arguments":[{"src":[{"path":"../public/fonts/scheherazade-400.woff2","weight":"400","style":"normal"},{"path":"../public/fonts/scheherazade-700.woff2","weight":"700","style":"normal"}],"variable":"--font-scheherazade","display":"swap","preload":true}],"variableName":"scheherazade"} ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+@font-face {
+font-family: 'scheherazade';
+src: url(/_next/static/media/918797697fa33c73-s.p.woff2) format('woff2');
+font-display: swap;
+font-weight: 400;
+font-style: normal;
+}
+
+@font-face {
+font-family: 'scheherazade';
+src: url(/_next/static/media/45b339170ee19d56-s.p.woff2) format('woff2');
+font-display: swap;
+font-weight: 700;
+font-style: normal;
+}@font-face {font-family: 'scheherazade Fallback';src: local("Arial");ascent-override: 134.28%;descent-override: 69.68%;line-gap-override: 0.00%;size-adjust: 100.00%
+}.__className_817754 {font-family: 'scheherazade', 'scheherazade Fallback'
+}.__variable_817754 {--font-scheherazade: 'scheherazade', 'scheherazade Fallback'
 }
 

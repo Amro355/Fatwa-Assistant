@@ -1,28 +1,5 @@
 @import "tailwindcss";
 
-/* Self-hosted Scheherazade New — Arabic subset including U+FB50-FDFF (covers ﷺ U+FDFA).
-   Served from /public/fonts/ to avoid any external request or CSP issues. */
-@font-face {
-  font-family: 'Scheherazade New';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/scheherazade-400.woff2') format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1,
-    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41,
-    U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: 'Scheherazade New';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/scheherazade-700.woff2') format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1,
-    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41,
-    U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
-}
-
 @theme inline {
   --color-primary: #1b6b3a;
   --color-primary-foreground: #ffffff;
@@ -41,7 +18,10 @@
   --color-destructive-foreground: #ffffff;
   --color-ring: #1b6b3a;
 
-  --font-sans: var(--font-cairo), "Scheherazade New", "Tahoma", "Arial Unicode MS", serif;
+  /* Scheherazade New FIRST — it has ﷺ U+FDFA and full Arabic Presentation Forms.
+     Cairo comes second (no unicode-range overlap issue when it's not first).
+     Without this order, Cairo's unicode-range U+FB50-FDFF claims ﷺ but has no glyph → box. */
+  --font-sans: var(--font-scheherazade), var(--font-cairo), "Tahoma", "Arial Unicode MS", serif;
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
@@ -72,12 +52,12 @@ html {
     @apply font-bold leading-tight;
   }
 
-  /* Arabic ligature ﷺ (U+FDFA) and full article/research content
-     use Scheherazade New first — it has complete Arabic Unicode coverage */
+  /* Content areas: Scheherazade New first for best Arabic Unicode coverage
+     This ensures ﷺ and all Arabic Presentation Forms render in article text */
   .arabic-content,
   .fatwa-answer,
   .fatwa-question {
-    font-family: "Scheherazade New", var(--font-cairo), "Tahoma", "Arial Unicode MS", serif;
+    font-family: var(--font-scheherazade), var(--font-cairo), "Tahoma", "Arial Unicode MS", serif;
     line-height: 2;
   }
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -10,6 +11,27 @@ const cairo = Cairo({
   subsets: ["arabic", "latin"],
   variable: "--font-cairo",
   display: "swap",
+});
+
+/* Scheherazade New — self-hosted for full Arabic Unicode coverage.
+   Covers ﷺ (U+FDFA) and all Arabic Presentation Forms that Cairo lacks.
+   next/font/local handles preloading and correct URL resolution in all environments. */
+const scheherazade = localFont({
+  src: [
+    {
+      path: "../public/fonts/scheherazade-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/scheherazade-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-scheherazade",
+  display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -27,7 +49,12 @@ export default async function RootLayout({
   const disclaimer = settings.disclaimer;
 
   return (
-    <html lang="ar" dir="rtl" className={cairo.variable} suppressHydrationWarning>
+    <html
+      lang="ar"
+      dir="rtl"
+      className={`${cairo.variable} ${scheherazade.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <ThemeProvider>
           <Header siteName={siteName} />
