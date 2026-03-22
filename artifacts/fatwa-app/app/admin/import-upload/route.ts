@@ -122,28 +122,30 @@ errors = []
 with open(path, encoding='utf-8', errors='replace') as f:
     reader = csv.DictReader(f)
     for i, row in enumerate(reader):
+        question = (row.get(mapping.get('question',''), '') or '').strip()
+        answer = (row.get(mapping.get('answer',''), '') or '').strip()
+        sources = (row.get(mapping.get('sources',''), '') or '').strip() or None
+        cat_id_raw = row.get(mapping.get('categoryId',''), '')
+        cat_id = int(cat_id_raw) if cat_id_raw and str(cat_id_raw).strip().isdigit() else None
+
+        if not question or not answer:
+            skipped += 1
+            continue
+
         try:
-            question = (row.get(mapping.get('question',''), '') or '').strip()
-            answer = (row.get(mapping.get('answer',''), '') or '').strip()
-            sources = (row.get(mapping.get('sources',''), '') or '').strip() or None
-            cat_id_raw = row.get(mapping.get('categoryId',''), '')
-            cat_id = int(cat_id_raw) if cat_id_raw and str(cat_id_raw).strip().isdigit() else None
-
-            if not question or not answer:
-                errors.append(f"Row {i+2}: missing question or answer")
-                continue
-
+            cur.execute("SAVEPOINT sp")
             cur.execute("SELECT COALESCE(MAX(id),0)+1 FROM articles")
             new_id = cur.fetchone()[0]
-            prefix = slugify(question)
-            slug = f"{new_id}-{prefix}" if prefix else f"fatwa-{new_id}"
+            slug = f"fatwa-{new_id}"
             cur.execute(
-                "INSERT INTO articles (id,question,answer,sources,category_id,slug,is_published,is_disabled,created_at,updated_at) VALUES (%s,%s,%s,%s,%s,%s,true,false,NOW(),NOW()) ON CONFLICT (id) DO NOTHING",
+                "INSERT INTO articles (id,question,answer,sources,category_id,slug,is_published,is_disabled,created_at,updated_at) VALUES (%s,%s,%s,%s,%s,%s,true,false,NOW(),NOW())",
                 (new_id, question, answer, sources, cat_id, slug)
             )
+            cur.execute("RELEASE SAVEPOINT sp")
             imported += 1
-        except Exception as e:
-            errors.append(f"Row {i+2}: {e}")
+        except Exception:
+            cur.execute("ROLLBACK TO SAVEPOINT sp")
+            skipped += 1
 
 conn.commit()
 conn.close()
@@ -187,28 +189,30 @@ skipped = 0
 errors = []
 
 for i, row in enumerate(rows):
+    question = (row.get(mapping.get('question',''), '') or '').strip()
+    answer = (row.get(mapping.get('answer',''), '') or '').strip()
+    sources = (row.get(mapping.get('sources',''), '') or '').strip() or None
+    cat_id_raw = row.get(mapping.get('categoryId',''), '')
+    cat_id = int(cat_id_raw) if cat_id_raw and str(cat_id_raw).strip().isdigit() else None
+
+    if not question or not answer:
+        skipped += 1
+        continue
+
     try:
-        question = (row.get(mapping.get('question',''), '') or '').strip()
-        answer = (row.get(mapping.get('answer',''), '') or '').strip()
-        sources = (row.get(mapping.get('sources',''), '') or '').strip() or None
-        cat_id_raw = row.get(mapping.get('categoryId',''), '')
-        cat_id = int(cat_id_raw) if cat_id_raw and str(cat_id_raw).strip().isdigit() else None
-
-        if not question or not answer:
-            errors.append(f"Row {i+1}: missing question or answer")
-            continue
-
+        cur.execute("SAVEPOINT sp")
         cur.execute("SELECT COALESCE(MAX(id),0)+1 FROM articles")
         new_id = cur.fetchone()[0]
-        prefix = slugify(question)
-        slug = f"{new_id}-{prefix}" if prefix else f"fatwa-{new_id}"
+        slug = f"fatwa-{new_id}"
         cur.execute(
-            "INSERT INTO articles (id,question,answer,sources,category_id,slug,is_published,is_disabled,created_at,updated_at) VALUES (%s,%s,%s,%s,%s,%s,true,false,NOW(),NOW()) ON CONFLICT (id) DO NOTHING",
+            "INSERT INTO articles (id,question,answer,sources,category_id,slug,is_published,is_disabled,created_at,updated_at) VALUES (%s,%s,%s,%s,%s,%s,true,false,NOW(),NOW())",
             (new_id, question, answer, sources, cat_id, slug)
         )
+        cur.execute("RELEASE SAVEPOINT sp")
         imported += 1
-    except Exception as e:
-        errors.append(f"Row {i+1}: {e}")
+    except Exception:
+        cur.execute("ROLLBACK TO SAVEPOINT sp")
+        skipped += 1
 
 conn.commit()
 conn.close()
