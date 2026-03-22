@@ -146,6 +146,33 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../app/admin/research/[id]/edit/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/admin/research/[id]/edit">> = Specific
+  const handler = {} as typeof import("../../app/admin/research/[id]/edit/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/admin/research/new/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/admin/research/new">> = Specific
+  const handler = {} as typeof import("../../app/admin/research/new/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../app/admin/research/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/admin/research">> = Specific
+  const handler = {} as typeof import("../../app/admin/research/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../app/admin/settings/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/admin/settings">> = Specific

@@ -1,7 +1,7 @@
 import { getStats } from "@/lib/queries";
 import { hasNonStandardSlugs } from "@/lib/server-actions";
 import Link from "next/link";
-import { BookOpen, Tag, FileText, Settings, Database, Flag, FolderTree } from "lucide-react";
+import { BookOpen, Tag, FileText, Settings, Database, Flag, FolderTree, ScrollText } from "lucide-react";
 import SeedButton from "@/components/admin/SeedButton";
 import FixSlugsButton from "@/components/admin/FixSlugsButton";
 
@@ -83,6 +83,21 @@ export default async function AdminDashboard() {
             <div>
               <h3 className="font-bold text-foreground">إدارة الفتاوى</h3>
               <p className="text-muted-foreground text-sm mt-0.5">نشر وإخفاء الفتاوى</p>
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          href="/admin/research"
+          className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-sm transition-all group"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center group-hover:bg-blue-200 dark:group-hover:bg-blue-900/50 transition-colors">
+              <ScrollText className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+            </div>
+            <div>
+              <h3 className="font-bold text-foreground">إدارة الأبحاث</h3>
+              <p className="text-muted-foreground text-sm mt-0.5">إضافة وتعديل وحذف الأبحاث</p>
             </div>
           </div>
         </Link>

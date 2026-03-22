@@ -330,6 +330,74 @@ export async function clearAllDataAction(confirm: string): Promise<{ success: bo
   }
 }
 
+// ─── Research Documents CRUD ───────────────────────────────────────────────
+
+export async function createResearchAction(
+  formData: FormData
+): Promise<{ success: boolean; id?: number; error?: string }> {
+  const isAuth = await isAdminAuthenticated();
+  if (!isAuth) return { success: false, error: "غير مصرح" };
+
+  const title = (formData.get("title") as string)?.trim();
+  const content = (formData.get("content") as string)?.trim();
+  const sources = (formData.get("sources") as string)?.trim() || null;
+
+  if (!title || !content) return { success: false, error: "العنوان والمحتوى مطلوبان" };
+
+  try {
+    const maxIdResult = await db.execute(sql`SELECT COALESCE(MAX(id), 0) + 1 AS next_id FROM research_documents`);
+    const rows = (maxIdResult as unknown as { rows: Array<Record<string, unknown>> }).rows;
+    const nextId = Number(rows?.[0]?.next_id ?? 1);
+    const slug = `research-${nextId}`;
+
+    await db.insert(researchDocumentsTable).values({ id: nextId, title, content, sources, slug });
+    revalidatePath("/research");
+    revalidatePath("/admin/research");
+    return { success: true, id: nextId };
+  } catch (e) {
+    return { success: false, error: String(e) };
+  }
+}
+
+export async function updateResearchAction(
+  id: number,
+  formData: FormData
+): Promise<{ success: boolean; error?: string }> {
+  const isAuth = await isAdminAuthenticated();
+  if (!isAuth) return { success: false, error: "غير مصرح" };
+
+  const title = (formData.get("title") as string)?.trim();
+  const content = (formData.get("content") as string)?.trim();
+  const sources = (formData.get("sources") as string)?.trim() || null;
+
+  if (!title || !content) return { success: false, error: "العنوان والمحتوى مطلوبان" };
+
+  try {
+    await db.update(researchDocumentsTable).set({ title, content, sources }).where(eq(researchDocumentsTable.id, id));
+    revalidatePath("/research");
+    revalidatePath("/admin/research");
+    return { success: true };
+  } catch (e) {
+    return { success: false, error: String(e) };
+  }
+}
+
+export async function deleteResearchAction(
+  id: number
+): Promise<{ success: boolean; error?: string }> {
+  const isAuth = await isAdminAuthenticated();
+  if (!isAuth) return { success: false, error: "غير مصرح" };
+
+  try {
+    await db.delete(researchDocumentsTable).where(eq(researchDocumentsTable.id, id));
+    revalidatePath("/research");
+    revalidatePath("/admin/research");
+    return { success: true };
+  } catch (e) {
+    return { success: false, error: String(e) };
+  }
+}
+
 export async function hasNonStandardSlugs(): Promise<boolean> {
   try {
     const result = await db.execute(
