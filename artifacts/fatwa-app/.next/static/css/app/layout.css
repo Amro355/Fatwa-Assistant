@@ -306,9 +306,6 @@
   .mt-1 {
     margin-top: calc(var(--spacing) * 1);
   }
-  .mt-1\.5 {
-    margin-top: calc(var(--spacing) * 1.5);
-  }
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
   }
@@ -326,9 +323,6 @@
   }
   .mt-8 {
     margin-top: calc(var(--spacing) * 8);
-  }
-  .mt-10 {
-    margin-top: calc(var(--spacing) * 10);
   }
   .mt-16 {
     margin-top: calc(var(--spacing) * 16);
@@ -914,9 +908,6 @@
   }
   .bg-primary {
     background-color: #1b6b3a;
-  }
-  .bg-primary\/5 {
-    background-color: color-mix(in oklab, #1b6b3a 5%, transparent);
   }
   .bg-primary\/8 {
     background-color: color-mix(in oklab, #1b6b3a 8%, transparent);

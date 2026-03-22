@@ -47,14 +47,6 @@ export default function AboutPage() {
         ))}
       </div>
 
-      <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 text-sm text-muted-foreground leading-relaxed">
-        <p className="font-semibold text-foreground mb-2">إخلاء مسؤولية</p>
-        <p>
-          هذا التطبيق يعرض الفتاوى من مصادر مخزنة في قاعدة البيانات، ولا ينشئ فتاوى جديدة تلقائياً.
-          يُنصح بمراجعة أهل العلم المتخصصين في المسائل الشرعية الدقيقة.
-        </p>
-      </div>
-
       <div className="mt-8 flex gap-4">
         <Link href="/fatwas" className="px-5 py-2.5 bg-primary text-white rounded-lg hover:opacity-90 text-sm">
           استعراض الفتاوى
@@ -62,22 +54,6 @@ export default function AboutPage() {
         <Link href="/contact" className="px-5 py-2.5 border border-border rounded-lg hover:bg-muted text-sm">
           تواصل معنا
         </Link>
-      </div>
-
-      {/* Font rendering test for U+FDFA ﷺ */}
-      <div className="mt-10 border border-border rounded-xl overflow-hidden">
-        <div className="bg-muted px-5 py-3 border-b border-border">
-          <p className="text-sm font-semibold text-foreground">اختبار رسم الرمز ﷺ (U+FDFA)</p>
-          <p className="text-xs text-muted-foreground mt-0.5">Scheherazade New + Cairo font stack</p>
-        </div>
-        <div className="p-5 space-y-5">
-          {(["رسول الله ﷺ", "قال رسول الله ﷺ", "صلى الله على نبينا محمد ﷺ"] as const).map((sample, i) => (
-            <div key={i} className="flex items-start gap-3">
-              <span className="text-xs text-muted-foreground mt-1.5 shrink-0">{i + 1}.</span>
-              <p className="arabic-content text-xl text-foreground leading-relaxed">{sample}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );
