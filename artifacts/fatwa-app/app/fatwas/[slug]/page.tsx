@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { ChevronLeft, Home, Tag, BookOpen, ChevronRight } from "lucide-react";
 import FatwaActions from "@/components/FatwaActions";
 import ReportButton from "@/components/ReportButton";
+import SourcesList from "@/components/SourcesList";
 import { normalizeSalawat } from "@/lib/arabic-utils";
 import type { Metadata } from "next";
 
@@ -109,9 +110,7 @@ export default async function FatwaPage({ params }: PageProps) {
               <BookOpen className="w-4 h-4" />
               <h3 className="font-bold text-sm">المصـادر والمراجع</h3>
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {normalizeSalawat(article.sources!)}
-            </p>
+            <SourcesList sources={article.sources!} />
           </div>
         )}
 

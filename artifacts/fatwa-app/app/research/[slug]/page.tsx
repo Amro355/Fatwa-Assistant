@@ -4,6 +4,7 @@ import { getResearchDocumentBySlug } from "@/lib/queries";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, ChevronRight, Home, BookOpen, ScrollText } from "lucide-react";
+import SourcesList from "@/components/SourcesList";
 import { normalizeSalawat } from "@/lib/arabic-utils";
 import type { Metadata } from "next";
 
@@ -87,9 +88,7 @@ export default async function ResearchDocPage({ params }: PageProps) {
               <BookOpen className="w-4 h-4" />
               <h3 className="font-bold text-sm">المصـادر والمراجع</h3>
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {normalizeSalawat(doc.sources!)}
-            </p>
+            <SourcesList sources={doc.sources!} />
           </div>
         )}
 
