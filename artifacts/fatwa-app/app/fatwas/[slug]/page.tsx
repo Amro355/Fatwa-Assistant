@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 import { getArticleBySlug, getCategoryById, getCategoryBreadcrumb } from "@/lib/queries";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, Home, Tag, BookOpen } from "lucide-react";
+import { ChevronLeft, Home, Tag, BookOpen, ChevronRight } from "lucide-react";
 import FatwaActions from "@/components/FatwaActions";
 import ReportButton from "@/components/ReportButton";
 import { normalizeSalawat } from "@/lib/arabic-utils";
@@ -32,18 +32,19 @@ export default async function FatwaPage({ params }: PageProps) {
   const breadcrumb = category ? await getCategoryBreadcrumb(category.id) : [];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10">
+    <div className="max-w-4xl mx-auto px-4 py-8">
+
       {/* Breadcrumb */}
       <nav className="flex items-center gap-1 text-sm text-muted-foreground mb-6 flex-wrap">
         <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
           <Home className="w-3.5 h-3.5" />
           الرئيسية
         </Link>
-        <ChevronLeft className="w-3.5 h-3.5" />
+        <ChevronLeft className="w-3.5 h-3.5 opacity-40" />
         <Link href="/fatwas" className="hover:text-primary transition-colors">الفتاوى</Link>
         {breadcrumb.map((crumb) => (
           <span key={crumb.id} className="contents">
-            <ChevronLeft className="w-3.5 h-3.5" />
+            <ChevronLeft className="w-3.5 h-3.5 opacity-40" />
             <Link href={`/categories/${crumb.slug}`} className="hover:text-primary transition-colors">
               {crumb.title}
             </Link>
@@ -51,76 +52,94 @@ export default async function FatwaPage({ params }: PageProps) {
         ))}
       </nav>
 
-      <article className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm">
-        {/* Question */}
-        <div className="bg-primary/5 border-b border-border p-6 md:p-8">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center shrink-0 text-white font-bold text-sm mt-0.5">
-              س
-            </div>
-            <div>
-              <h1 className="fatwa-question text-xl md:text-2xl font-bold text-foreground leading-relaxed">
-                {normalizeSalawat(article.question)}
-              </h1>
-              {category && (
-                <Link
-                  href={`/categories/${category.slug}`}
-                  className="inline-flex items-center gap-1 mt-3 text-xs text-primary bg-primary/10 px-3 py-1 rounded-full hover:bg-primary/20 transition-colors"
-                >
-                  <Tag className="w-3 h-3" />
-                  {category.title}
-                </Link>
-              )}
-            </div>
+      <article className="rounded-3xl overflow-hidden shadow-md border border-border bg-card">
+
+        {/* ── Question Banner ── */}
+        <div className="relative bg-gradient-to-bl from-primary/90 to-primary px-6 md:px-10 py-8 md:py-10 overflow-hidden">
+          {/* Decorative circles */}
+          <div className="absolute top-0 left-0 w-48 h-48 rounded-full bg-white/5 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full bg-white/5 translate-x-1/3 translate-y-1/3 pointer-events-none" />
+
+          {/* Label */}
+          <div className="flex items-center gap-2 mb-5">
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/20 text-white text-sm font-bold select-none">س</span>
+            <span className="text-white/80 text-sm font-medium tracking-wide">السـؤال</span>
           </div>
+
+          {/* Question text */}
+          <h1 className="fatwa-question text-white text-xl md:text-2xl font-bold leading-relaxed relative z-10">
+            {normalizeSalawat(article.question)}
+          </h1>
+
+          {/* Category tag */}
+          {category && (
+            <div className="mt-5">
+              <Link
+                href={`/categories/${category.slug}`}
+                className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white/90 text-xs px-3 py-1.5 rounded-full transition-colors"
+              >
+                <Tag className="w-3 h-3" />
+                {category.title}
+              </Link>
+            </div>
+          )}
         </div>
 
-        {/* Answer */}
-        <div className="p-6 md:p-8">
-          <div className="flex items-start gap-3 mb-4">
-            <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center shrink-0 text-white font-bold text-sm">
-              ج
+        {/* ── Answer Section ── */}
+        <div className="px-6 md:px-10 py-8">
+          {/* Answer label */}
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-1 h-8 rounded-full bg-primary" />
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary text-sm font-bold select-none">ج</span>
+              <h2 className="text-lg font-bold text-foreground">الجـواب</h2>
             </div>
-            <h2 className="text-lg font-semibold text-foreground mt-2">الجواب</h2>
           </div>
-          <div className="fatwa-answer text-foreground text-base whitespace-pre-wrap mr-13 pr-12">
+
+          {/* Answer body */}
+          <div className="fatwa-answer text-foreground text-base leading-[2.1] whitespace-pre-wrap pr-5 border-r-2 border-primary/20 mr-1">
             {normalizeSalawat(article.answer)}
           </div>
         </div>
 
+        {/* ── Sources ── */}
         {article.sources && (
-          <div className="border-t border-border p-6 md:p-8 bg-muted/30">
-            <div className="flex items-center gap-2 mb-3">
-              <BookOpen className="w-4 h-4 text-primary" />
-              <h3 className="font-semibold text-foreground">المصادر</h3>
+          <div className="mx-6 md:mx-10 mb-6 rounded-2xl bg-muted/50 border border-border px-6 py-5">
+            <div className="flex items-center gap-2 mb-3 text-primary">
+              <BookOpen className="w-4 h-4" />
+              <h3 className="font-bold text-sm">المصـادر والمراجع</h3>
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed">{normalizeSalawat(article.sources!)}</p>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              {normalizeSalawat(article.sources!)}
+            </p>
           </div>
         )}
 
-        <div className="border-t border-border p-4 md:p-6">
+        {/* ── Actions ── */}
+        <div className="border-t border-border px-6 md:px-10 py-4">
           <FatwaActions articleId={article.id} question={article.question} answer={article.answer} />
         </div>
       </article>
 
-      <div className="mt-4 flex justify-end">
-        <ReportButton articleId={article.id} />
-      </div>
+      {/* ── Footer nav ── */}
+      <div className="mt-5 flex items-center justify-between flex-wrap gap-3">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/fatwas"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
+          >
+            <ChevronRight className="w-4 h-4" />
+            قائمة الفتاوى
+          </Link>
+          <ReportButton articleId={article.id} />
+        </div>
 
-      <div className="mt-6 flex justify-between">
-        <Link
-          href="/fatwas"
-          className="flex items-center gap-2 text-primary hover:underline text-sm"
-        >
-          <ChevronLeft className="w-4 h-4 rotate-180" />
-          العودة إلى قائمة الفتاوى
-        </Link>
         {category && (
           <Link
             href={`/categories/${category.slug}`}
-            className="flex items-center gap-2 text-primary hover:underline text-sm"
+            className="inline-flex items-center gap-1.5 text-sm bg-primary/8 hover:bg-primary/15 text-primary px-4 py-2 rounded-xl transition-colors"
           >
-            المزيد من فتاوى {category.title}
+            فتاوى {category.title}
             <ChevronLeft className="w-4 h-4" />
           </Link>
         )}
