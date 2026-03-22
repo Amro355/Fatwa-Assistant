@@ -2,25 +2,16 @@ export const dynamic = "force-dynamic";
 
 import { searchArticlesScoped, type SearchScope } from "@/lib/queries";
 import Link from "next/link";
-import { Search, FileText, BookOpen, MessageCircle, Tag, BookMarked, ScrollText } from "lucide-react";
+import { Search, FileText } from "lucide-react";
 import Pagination from "@/components/Pagination";
 import { normalizeSalawat } from "@/lib/arabic-utils";
-import type { ComponentType } from "react";
+import SearchScopeFilter from "@/components/SearchScopeFilter";
 
 interface SearchPageProps {
   searchParams: Promise<{ q?: string; page?: string; scope?: string }>;
 }
 
-const SCOPE_OPTIONS: { value: SearchScope; label: string; desc: string; icon: ComponentType<{ className?: string }> }[] = [
-  { value: "all",      label: "الكل",          desc: "البحث في جميع الحقول",    icon: Search },
-  { value: "title",    label: "العناوين",       desc: "عناوين الفتاوى فقط",      icon: BookOpen },
-  { value: "question", label: "الأسئلة",        desc: "نص السؤال فقط",            icon: MessageCircle },
-  { value: "category", label: "التصنيفات",      desc: "أسماء التصنيفات فقط",      icon: Tag },
-  { value: "answer",   label: "الإجابات",       desc: "نص الإجابة فقط",           icon: ScrollText },
-  { value: "sources",  label: "المصادر",        desc: "المراجع والمصادر فقط",     icon: BookMarked },
-];
-
-const VALID_SCOPES = new Set<string>(SCOPE_OPTIONS.map((o) => o.value));
+const VALID_SCOPES = new Set<string>(["all", "title", "question", "category", "answer", "sources"]);
 
 function resolveScope(raw?: string): SearchScope {
   if (raw && VALID_SCOPES.has(raw)) return raw as SearchScope;
@@ -28,7 +19,15 @@ function resolveScope(raw?: string): SearchScope {
 }
 
 function scopeLabel(scope: SearchScope): string {
-  return SCOPE_OPTIONS.find((o) => o.value === scope)?.desc ?? "الكل";
+  const labels: Record<SearchScope, string> = {
+    all:      "البحث في جميع الحقول",
+    title:    "عناوين الفتاوى فقط",
+    question: "نص السؤال فقط",
+    category: "أسماء التصنيفات فقط",
+    answer:   "نص الإجابة فقط",
+    sources:  "المراجع والمصادر فقط",
+  };
+  return labels[scope] ?? "جميع الحقول";
 }
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
@@ -47,8 +46,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     <div className="max-w-4xl mx-auto px-4 py-8">
       <h1 className="text-2xl sm:text-3xl font-bold mb-6">البحث المتقدم</h1>
 
-      <form method="GET" action="/search" className="mb-6 space-y-4">
-        {/* Search input row */}
+      {/* Search input — plain GET form */}
+      <form method="GET" action="/search" className="mb-3">
+        <input type="hidden" name="scope" value={scope} />
         <div className="flex gap-2">
           <input
             type="search"
@@ -66,38 +66,12 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             <span className="hidden sm:inline">بحث</span>
           </button>
         </div>
-
-        {/* Scope filter pills */}
-        <div>
-          <p className="text-xs text-muted-foreground mb-2 font-medium">نطاق البحث:</p>
-          <div className="flex flex-wrap gap-2">
-            {SCOPE_OPTIONS.map(({ value, label, icon: Icon }) => {
-              const isActive = scope === value;
-              return (
-                <label
-                  key={value}
-                  title={SCOPE_OPTIONS.find((o) => o.value === value)?.desc}
-                  className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm font-medium cursor-pointer select-none transition-all ${
-                    isActive
-                      ? "bg-primary text-white border-primary shadow-sm"
-                      : "bg-card text-foreground border-border hover:border-primary/60 hover:bg-primary/5"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="scope"
-                    value={value}
-                    defaultChecked={isActive}
-                    className="sr-only"
-                  />
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  {label}
-                </label>
-              );
-            })}
-          </div>
-        </div>
       </form>
+
+      {/* Scope filter — client component with router.push */}
+      <div className="mb-6">
+        <SearchScopeFilter currentScope={scope} currentQuery={query} />
+      </div>
 
       {/* Results summary */}
       {query && (

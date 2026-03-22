@@ -55,6 +55,14 @@ export default async function RootLayout({
       className={`${cairo.variable} ${scheherazade.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Apply stored theme before first paint — prevents flash of wrong theme */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
         <ThemeProvider>
           <Header siteName={siteName} />

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Tailwind v4: enable class-based dark mode so dark: variants respond to .dark on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-primary: #1b6b3a;
   --color-primary-foreground: #ffffff;

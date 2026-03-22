@@ -103,7 +103,7 @@ Next.js 15 App Router application — Arabic Islamic Fatwa Encyclopedia. Full-st
 - `lib/actions.ts` — Server Actions for admin login/logout
 - `lib/auth.ts` — Admin cookie-based authentication
 - Fonts: Cairo + Scheherazade New (Google Fonts). Font stack: Cairo first, Scheherazade New as fallback for full Arabic Unicode coverage (incl. U+FDFA ﷺ). Content areas (.arabic-content, .fatwa-answer, .fatwa-question) use Scheherazade New first for optimal Arabic rendering.
-- Styling: Tailwind CSS v4 with Islamic green (#1b6b3a) primary color
+- Styling: Tailwind CSS v4 with Islamic green (#1b6b3a) primary color. Dark mode via custom ThemeProvider (no external library): inline `<script>` in `<head>` reads localStorage and applies `.dark` class before first paint; `@custom-variant dark (&:where(.dark, .dark *))` in globals.css enables Tailwind `dark:` classes via class strategy
 - Admin: `/admin` (protected by ADMIN_PASSWORD env var, default: admin123)
 - Data: 4,442 fatwas, 3,247 categories, 9 research documents imported from SQLite
 

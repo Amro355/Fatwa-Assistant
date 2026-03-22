@@ -1,8 +1,0 @@
-{
-  "version": 1,
-  "functions": {
-    "/admin/import-upload": {
-      "maxDuration": 300
-    }
-  }
-}

@@ -321,7 +321,6 @@ export default function ImportWizard() {
                 </>
               )}
             </ul>
-            <p className="mt-2 text-xs">الصفوف المكررة (نفس نص السؤال) يتم تخطيها تلقائياً.</p>
           </div>
 
           <div className="flex gap-3">

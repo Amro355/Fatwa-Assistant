@@ -1,1 +1,1 @@
-self.__NEXT_FONT_MANIFEST='{"pages":{},"app":{"/home/runner/workspace/artifacts/fatwa-app/app/layout":["static/media/350b852752f8489d-s.p.woff2","static/media/01f0c602c274ea55-s.p.woff2","static/media/918797697fa33c73-s.p.woff2","static/media/45b339170ee19d56-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}';
+self.__NEXT_FONT_MANIFEST="{\"pages\":{},\"app\":{},\"appUsingSizeAdjust\":false,\"pagesUsingSizeAdjust\":false}"
