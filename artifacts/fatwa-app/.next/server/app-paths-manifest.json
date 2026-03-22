@@ -1,4 +1,7 @@
 {
   "/page": "app/page.js",
-  "/about/page": "app/about/page.js"
+  "/about/page": "app/about/page.js",
+  "/search/page": "app/search/page.js",
+  "/research/page": "app/research/page.js",
+  "/research/[slug]/page": "app/research/[slug]/page.js"
 }
