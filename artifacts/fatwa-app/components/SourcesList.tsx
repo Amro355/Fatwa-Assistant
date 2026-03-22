@@ -20,7 +20,7 @@ export default function SourcesList({ sources }: SourcesListProps) {
   return (
     <ol
       dir="rtl"
-      className="list-none space-y-2.5 text-sm text-muted-foreground"
+      className="list-none space-y-3 text-sm text-muted-foreground"
     >
       {items.map((item, index) => (
         <li

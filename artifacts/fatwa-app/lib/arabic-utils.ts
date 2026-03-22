@@ -23,7 +23,10 @@ export function normalizeSalawat(text: string): string {
 export function parseSources(text: string): string[] {
   if (!text || !text.trim()) return [];
 
-  const normalized = text.replace(/\r/g, "").trim();
+  const normalized = text
+    .replace(/\r/g, "")
+    .replace(/[ \t]+/g, " ")
+    .trim();
 
   const parts = normalized
     .split(/(?=\s*\d+\s*-\s*)/)
