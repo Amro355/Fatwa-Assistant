@@ -50,7 +50,7 @@ export default async function ResearchDocPage({ params }: PageProps) {
         </div>
 
         <div className="p-6 md:p-8">
-          <div className="text-foreground leading-loose text-base whitespace-pre-wrap">
+          <div className="arabic-content text-foreground text-base whitespace-pre-wrap">
             {doc.content}
           </div>
         </div>

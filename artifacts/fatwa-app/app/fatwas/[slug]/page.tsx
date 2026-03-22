@@ -58,7 +58,7 @@ export default async function FatwaPage({ params }: PageProps) {
               س
             </div>
             <div>
-              <h1 className="text-xl md:text-2xl font-bold text-foreground leading-relaxed">
+              <h1 className="fatwa-question text-xl md:text-2xl font-bold text-foreground leading-relaxed">
                 {article.question}
               </h1>
               {category && (
@@ -82,7 +82,7 @@ export default async function FatwaPage({ params }: PageProps) {
             </div>
             <h2 className="text-lg font-semibold text-foreground mt-2">الجواب</h2>
           </div>
-          <div className="text-foreground leading-loose text-base whitespace-pre-wrap mr-13 pr-12">
+          <div className="fatwa-answer text-foreground text-base whitespace-pre-wrap mr-13 pr-12">
             {article.answer}
           </div>
         </div>

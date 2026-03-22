@@ -63,6 +63,22 @@ export default function AboutPage() {
           تواصل معنا
         </Link>
       </div>
+
+      {/* Font rendering test for U+FDFA ﷺ */}
+      <div className="mt-10 border border-border rounded-xl overflow-hidden">
+        <div className="bg-muted px-5 py-3 border-b border-border">
+          <p className="text-sm font-semibold text-foreground">اختبار رسم الرمز ﷺ (U+FDFA)</p>
+          <p className="text-xs text-muted-foreground mt-0.5">Scheherazade New + Cairo font stack</p>
+        </div>
+        <div className="p-5 space-y-5">
+          {(["رسول الله ﷺ", "قال رسول الله ﷺ", "صلى الله على نبينا محمد ﷺ"] as const).map((sample, i) => (
+            <div key={i} className="flex items-start gap-3">
+              <span className="text-xs text-muted-foreground mt-1.5 shrink-0">{i + 1}.</span>
+              <p className="arabic-content text-xl text-foreground leading-relaxed">{sample}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
