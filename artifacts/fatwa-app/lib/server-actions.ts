@@ -313,6 +313,23 @@ export async function fixSlugsAction(): Promise<{ success: boolean; message: str
   }
 }
 
+export async function clearAllDataAction(confirm: string): Promise<{ success: boolean; message: string }> {
+  const isAdmin = await isAdminAuthenticated();
+  if (!isAdmin) return { success: false, message: "غير مصرح" };
+  if (confirm !== "امسح كل البيانات") return { success: false, message: "كلمة التأكيد غير صحيحة" };
+
+  try {
+    await db.delete(articlesTable);
+    await db.delete(categoriesTable);
+    await db.delete(researchDocumentsTable);
+    revalidatePath("/", "layout");
+    return { success: true, message: "تم مسح جميع البيانات بنجاح. يمكنك الآن استيراد ملف جديد." };
+  } catch (e: unknown) {
+    const msg = e instanceof Error ? e.message : String(e);
+    return { success: false, message: `خطأ: ${msg}` };
+  }
+}
+
 export async function hasNonStandardSlugs(): Promise<boolean> {
   try {
     const result = await db.execute(

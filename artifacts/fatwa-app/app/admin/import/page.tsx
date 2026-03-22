@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import ImportWizard from "@/components/admin/ImportWizard";
+import ClearDataButton from "@/components/admin/ClearDataButton";
 
 export default async function AdminImportPage() {
   const isAuth = await isAdminAuthenticated();
@@ -19,7 +20,13 @@ export default async function AdminImportPage() {
       <h1 className="text-3xl font-bold mb-2">معالج الاستيراد</h1>
       <p className="text-muted-foreground mb-8">استيراد الفتاوى من ملف قاعدة بيانات SQLite</p>
 
-      <ImportWizard />
+      <div className="space-y-8">
+        <ClearDataButton />
+        <div>
+          <h2 className="text-xl font-bold mb-4">استيراد ملف جديد</h2>
+          <ImportWizard />
+        </div>
+      </div>
     </div>
   );
 }
