@@ -1,9 +1,27 @@
-/* Load Scheherazade New directly from Google Fonts CDN.
-   This ensures ALL Arabic unicode ranges (incl. U+FDFA ﷺ, U+FB50-U+FDFF) are available
-   via the CDN's native unicode-range splitting — bypassing next/font subset limitations. */
-@import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap');
-
 @import "tailwindcss";
+
+/* Self-hosted Scheherazade New — Arabic subset including U+FB50-FDFF (covers ﷺ U+FDFA).
+   Served from /public/fonts/ to avoid any external request or CSP issues. */
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/scheherazade-400.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41,
+    U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Scheherazade New';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/scheherazade-700.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41,
+    U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
 
 @theme inline {
   --color-primary: #1b6b3a;
