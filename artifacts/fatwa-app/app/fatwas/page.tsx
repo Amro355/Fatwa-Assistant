@@ -4,6 +4,7 @@ import { getArticles } from "@/lib/queries";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import Pagination from "@/components/Pagination";
+import { normalizeSalawat } from "@/lib/arabic-utils";
 
 interface PageProps {
   searchParams: Promise<{ page?: string }>;
@@ -37,9 +38,9 @@ export default async function FatwasPage({ searchParams }: PageProps) {
               </div>
               <div>
                 <p className="font-medium text-foreground group-hover:text-primary transition-colors leading-relaxed">
-                  {article.question}
+                  {normalizeSalawat(article.question)}
                 </p>
-                <p className="text-muted-foreground text-sm mt-1 line-clamp-2">{article.answer}</p>
+                <p className="text-muted-foreground text-sm mt-1 line-clamp-2">{normalizeSalawat(article.answer)}</p>
               </div>
             </div>
           </Link>

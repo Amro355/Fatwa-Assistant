@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookOpen, FileText, ChevronLeft, Home } from "lucide-react";
 import Pagination from "@/components/Pagination";
+import { normalizeSalawat } from "@/lib/arabic-utils";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -96,9 +97,9 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
                   </div>
                   <div>
                     <p className="font-medium text-foreground group-hover:text-primary transition-colors leading-relaxed">
-                      {article.question}
+                      {normalizeSalawat(article.question)}
                     </p>
-                    <p className="text-muted-foreground text-sm mt-1 line-clamp-2">{article.answer}</p>
+                    <p className="text-muted-foreground text-sm mt-1 line-clamp-2">{normalizeSalawat(article.answer)}</p>
                   </div>
                 </div>
               </Link>

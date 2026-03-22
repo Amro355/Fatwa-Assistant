@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import { getResearchDocuments } from "@/lib/queries";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
+import { normalizeSalawat } from "@/lib/arabic-utils";
 
 export default async function ResearchPage() {
   const documents = await getResearchDocuments();
@@ -31,10 +32,10 @@ export default async function ResearchPage() {
                 </div>
                 <div>
                   <h2 className="font-bold text-foreground group-hover:text-primary transition-colors mb-2">
-                    {doc.title}
+                    {normalizeSalawat(doc.title)}
                   </h2>
                   <p className="text-muted-foreground text-sm line-clamp-3 leading-relaxed">
-                    {doc.content.substring(0, 200)}...
+                    {normalizeSalawat(doc.content.substring(0, 200))}...
                   </p>
                 </div>
               </div>

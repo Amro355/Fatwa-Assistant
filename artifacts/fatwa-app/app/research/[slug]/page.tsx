@@ -4,6 +4,7 @@ import { getResearchDocumentBySlug } from "@/lib/queries";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, Home, BookOpen } from "lucide-react";
+import { normalizeSalawat } from "@/lib/arabic-utils";
 import type { Metadata } from "next";
 
 interface PageProps {
@@ -45,13 +46,13 @@ export default async function ResearchDocPage({ params }: PageProps) {
             <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shrink-0 text-white">
               <BookOpen className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">{doc.title}</h1>
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">{normalizeSalawat(doc.title)}</h1>
           </div>
         </div>
 
         <div className="p-6 md:p-8">
           <div className="arabic-content text-foreground text-base whitespace-pre-wrap">
-            {doc.content}
+            {normalizeSalawat(doc.content)}
           </div>
         </div>
 
@@ -61,7 +62,7 @@ export default async function ResearchDocPage({ params }: PageProps) {
               <BookOpen className="w-4 h-4 text-primary" />
               <h3 className="font-semibold text-foreground">المصادر</h3>
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed">{doc.sources}</p>
+            <p className="text-muted-foreground text-sm leading-relaxed">{normalizeSalawat(doc.sources!)}</p>
           </div>
         )}
       </article>
