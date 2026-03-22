@@ -5,12 +5,13 @@ import Link from "next/link";
 import { Search, FileText, BookOpen, MessageCircle, Tag, BookMarked, ScrollText } from "lucide-react";
 import Pagination from "@/components/Pagination";
 import { normalizeSalawat } from "@/lib/arabic-utils";
+import type { ComponentType } from "react";
 
 interface SearchPageProps {
   searchParams: Promise<{ q?: string; page?: string; scope?: string }>;
 }
 
-const SCOPE_OPTIONS: { value: SearchScope; label: string; desc: string; icon: React.ComponentType<{ className?: string }> }[] = [
+const SCOPE_OPTIONS: { value: SearchScope; label: string; desc: string; icon: ComponentType<{ className?: string }> }[] = [
   { value: "all",      label: "الكل",          desc: "البحث في جميع الحقول",    icon: Search },
   { value: "title",    label: "العناوين",       desc: "عناوين الفتاوى فقط",      icon: BookOpen },
   { value: "question", label: "الأسئلة",        desc: "نص السؤال فقط",            icon: MessageCircle },

@@ -1,3 +1,26 @@
 {
-  "/page": "app/page.js"
+  "/_not-found/page": "app/_not-found/page.js",
+  "/admin/import-upload/route": "app/admin/import-upload/route.js",
+  "/about/page": "app/about/page.js",
+  "/categories/[slug]/page": "app/categories/[slug]/page.js",
+  "/categories/page": "app/categories/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/fatwas/page": "app/fatwas/page.js",
+  "/fatwas/[slug]/page": "app/fatwas/[slug]/page.js",
+  "/favorites/page": "app/favorites/page.js",
+  "/research/[slug]/page": "app/research/[slug]/page.js",
+  "/page": "app/page.js",
+  "/research/page": "app/research/page.js",
+  "/search/page": "app/search/page.js",
+  "/admin/articles/new/page": "app/admin/articles/new/page.js",
+  "/admin/categories/page": "app/admin/categories/page.js",
+  "/admin/articles/page": "app/admin/articles/page.js",
+  "/admin/import/page": "app/admin/import/page.js",
+  "/admin/articles/[id]/page": "app/admin/articles/[id]/page.js",
+  "/admin/categories/[id]/page": "app/admin/categories/[id]/page.js",
+  "/admin/login/page": "app/admin/login/page.js",
+  "/admin/categories/new/page": "app/admin/categories/new/page.js",
+  "/admin/reports/page": "app/admin/reports/page.js",
+  "/admin/settings/page": "app/admin/settings/page.js",
+  "/admin/page": "app/admin/page.js"
 }
