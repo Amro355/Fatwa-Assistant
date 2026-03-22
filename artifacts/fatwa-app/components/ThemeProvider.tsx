@@ -17,27 +17,43 @@ export function useTheme() {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Read the actual theme from the DOM after mount
+    // The inline <script> in <head> already applied the correct class
     const isDark = document.documentElement.classList.contains("dark");
     setTheme(isDark ? "dark" : "light");
-    setMounted(true);
+
+    // Also listen for OS theme changes (only if user has no manual preference)
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    function onSystemChange(e: MediaQueryListEvent) {
+      const stored = localStorage.getItem("theme");
+      if (!stored) {
+        applyTheme(e.matches ? "dark" : "light", false);
+      }
+    }
+    mq.addEventListener("change", onSystemChange);
+    return () => mq.removeEventListener("change", onSystemChange);
   }, []);
 
-  function toggleTheme() {
-    const next: Theme = theme === "dark" ? "light" : "dark";
+  function applyTheme(next: Theme, save = true) {
     setTheme(next);
     if (next === "dark") {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
     }
-    try { localStorage.setItem("theme", next); } catch {}
+    if (save) {
+      try { localStorage.setItem("theme", next); } catch {}
+    }
+  }
+
+  function toggleTheme() {
+    applyTheme(theme === "dark" ? "light" : "dark");
   }
 
   return (
-    <ThemeContext.Provider value={{ theme: mounted ? theme : "light", toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

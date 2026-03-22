@@ -47,7 +47,7 @@ export default async function AdminReportsPage({ searchParams }: Props) {
                     {report.createdAt
                       ? new Date(report.createdAt).toLocaleDateString("ar-SA")
                       : ""}
-                    {report.isReviewed && <span className="mr-2 text-green-600">✓ تمت المراجعة</span>}
+                    {report.isReviewed && <span className="mr-2 text-green-600 dark:text-green-400">✓ تمت المراجعة</span>}
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">

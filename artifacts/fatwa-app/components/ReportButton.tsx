@@ -53,7 +53,7 @@ export default function ReportButton({ articleId }: Props) {
     <div className="border border-border rounded-xl p-4 bg-card w-full max-w-md">
       <h3 className="font-semibold text-sm mb-3">الإبلاغ عن مشكلة في هذه الفتوى</h3>
       {status === "done" ? (
-        <p className="text-green-600 text-sm">شكراً، تم استلام بلاغك.</p>
+        <p className="text-green-600 dark:text-green-400 text-sm">شكراً، تم استلام بلاغك.</p>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>

@@ -38,17 +38,17 @@ export default async function AdminDashboard() {
           <div className="text-muted-foreground text-sm mt-1">تصنيف</div>
         </div>
         <div className="bg-card border border-border rounded-xl p-6 text-center">
-          <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
-            <BookOpen className="w-6 h-6 text-blue-600" />
+          <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-3">
+            <BookOpen className="w-6 h-6 text-blue-600 dark:text-blue-400" />
           </div>
-          <div className="text-3xl font-bold text-blue-600">{Number(stats.research).toLocaleString("ar-SA")}</div>
+          <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">{Number(stats.research).toLocaleString("ar-SA")}</div>
           <div className="text-muted-foreground text-sm mt-1">بحث</div>
         </div>
       </div>
 
       {/* Reports alert */}
       {Number(stats.reports) > 0 && (
-        <div className="mb-6 flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4 text-amber-800">
+        <div className="mb-6 flex items-center gap-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-4 text-amber-800 dark:text-amber-400">
           <Flag className="w-5 h-5 shrink-0" />
           <span className="text-sm">
             يوجد <strong>{Number(stats.reports).toLocaleString("ar-SA")}</strong> بلاغ — <Link href="/admin/reports" className="underline">مراجعتها</Link>
@@ -92,8 +92,8 @@ export default async function AdminDashboard() {
           className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-sm transition-all group"
         >
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center group-hover:bg-amber-200 transition-colors">
-              <Flag className="w-6 h-6 text-amber-700" />
+            <div className="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-xl flex items-center justify-center group-hover:bg-amber-200 dark:group-hover:bg-amber-900/50 transition-colors">
+              <Flag className="w-6 h-6 text-amber-700 dark:text-amber-400" />
             </div>
             <div>
               <h3 className="font-bold text-foreground">البلاغات</h3>
@@ -122,8 +122,8 @@ export default async function AdminDashboard() {
           className="bg-card border border-border rounded-xl p-6 hover:border-primary hover:shadow-sm transition-all group"
         >
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center group-hover:bg-green-200 transition-colors">
-              <Database className="w-6 h-6 text-green-700" />
+            <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center group-hover:bg-green-200 dark:group-hover:bg-green-900/50 transition-colors">
+              <Database className="w-6 h-6 text-green-700 dark:text-green-400" />
             </div>
             <div>
               <h3 className="font-bold text-foreground">استيراد البيانات</h3>

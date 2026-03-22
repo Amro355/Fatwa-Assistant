@@ -25,7 +25,7 @@ export default function FixSlugsButton() {
             تحويل السلاغات إلى تنسيق موحد (fatwa-1، cat-1) لضمان ظهور الفتاوى للمستخدمين
           </p>
           {message && (
-            <div className={`mt-3 flex items-center gap-2 text-sm ${state === "done" ? "text-green-700" : "text-red-600"}`}>
+            <div className={`mt-3 flex items-center gap-2 text-sm ${state === "done" ? "text-green-700 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
               {state === "done" ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
               <span>{message}</span>
             </div>

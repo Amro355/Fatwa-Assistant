@@ -264,7 +264,7 @@ export default function ImportWizard() {
             )}
             {preview.research_count !== undefined && (
               <div className="border border-border rounded-xl p-4 text-center bg-card">
-                <p className="text-2xl font-bold text-blue-600">{preview.research_count.toLocaleString("ar")}</p>
+                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{preview.research_count.toLocaleString("ar")}</p>
                 <p className="text-xs text-muted-foreground mt-1">بحث</p>
               </div>
             )}

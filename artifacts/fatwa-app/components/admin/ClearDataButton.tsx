@@ -56,7 +56,7 @@ export default function ClearDataButton() {
       ) : (
         <div className="space-y-4">
           <div className="flex items-start gap-2 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
-            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <p className="text-sm text-amber-800 dark:text-amber-300">
               هذا الإجراء <strong>لا يمكن التراجع عنه</strong>. سيتم حذف جميع الفتاوى والتصنيفات والأبحاث من قاعدة البيانات.
             </p>

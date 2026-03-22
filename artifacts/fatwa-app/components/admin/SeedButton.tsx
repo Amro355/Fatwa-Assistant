@@ -20,18 +20,21 @@ export default function SeedButton() {
   }
 
   return (
-    <div className="mb-6 bg-amber-50 border border-amber-200 rounded-xl p-5">
+    <div className="mb-6 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-5">
       <div className="flex items-start gap-4">
-        <div className="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center shrink-0">
-          <Database className="w-5 h-5 text-amber-700" />
+        <div className="w-10 h-10 bg-amber-100 dark:bg-amber-900/40 rounded-xl flex items-center justify-center shrink-0">
+          <Database className="w-5 h-5 text-amber-700 dark:text-amber-400" />
         </div>
         <div className="flex-1">
-          <h3 className="font-bold text-amber-900">قاعدة البيانات فارغة</h3>
-          <p className="text-amber-700 text-sm mt-1">
+          <h3 className="font-bold text-amber-900 dark:text-amber-300">قاعدة البيانات فارغة</h3>
+          <p className="text-amber-700 dark:text-amber-400 text-sm mt-1">
             لا توجد فتاوى في قاعدة البيانات. انقر لاستيراد البيانات المخزنة تلقائياً.
           </p>
           {result && (
-            <div className={`mt-3 text-sm rounded-lg p-3 ${result.success ? "bg-green-50 text-green-800 border border-green-200" : "bg-red-50 text-red-800 border border-red-200"}`}>
+            <div className={`mt-3 text-sm rounded-lg p-3 ${result.success
+              ? "bg-green-50 dark:bg-green-900/30 text-green-800 dark:text-green-300 border border-green-200 dark:border-green-800"
+              : "bg-red-50 dark:bg-red-900/30 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800"
+            }`}>
               <pre className="whitespace-pre-wrap font-sans">{result.message}</pre>
             </div>
           )}
