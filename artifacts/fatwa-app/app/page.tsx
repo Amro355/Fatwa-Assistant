@@ -5,12 +5,15 @@ import { getStats, getCategories, getArticles, getSettings } from "@/lib/queries
 import { BookOpen, Search, Tag, FileText, ChevronLeft } from "lucide-react";
 
 export default async function HomePage() {
-  const [stats, rootCategories, recentArticles, settings] = await Promise.all([
+  const [stats, rootCategories, settings] = await Promise.all([
     getStats(),
     getCategories(null),
-    getArticles({ limit: 6 }),
     getSettings(),
   ]);
+
+  const total = Number(stats.articles);
+  const randomOffset = total > 6 ? Math.floor(Math.random() * (total - 6)) : 0;
+  const recentArticles = await getArticles({ limit: 6, offset: randomOffset });
 
   const siteName = settings.site_name || "موسوعة الفتاوى الإسلامية";
   const siteDescription = settings.description || "مرجع شامل للفتاوى الإسلامية والأبحاث الشرعية";
@@ -88,7 +91,7 @@ export default async function HomePage() {
         {/* Recent Fatwas */}
         <section>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-foreground">أحدث الفتاوى</h2>
+            <h2 className="text-2xl font-bold text-foreground">فتاوى مختارة</h2>
             <Link href="/fatwas" className="text-primary text-sm flex items-center gap-1 hover:underline">
               عرض الكل
               <ChevronLeft className="w-4 h-4" />
