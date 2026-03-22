@@ -133,11 +133,6 @@ with open(path, encoding='utf-8', errors='replace') as f:
                 errors.append(f"Row {i+2}: missing question or answer")
                 continue
 
-            cur.execute("SELECT COUNT(*) FROM articles WHERE question=%s", (question,))
-            if cur.fetchone()[0] > 0:
-                skipped += 1
-                continue
-
             cur.execute("SELECT COALESCE(MAX(id),0)+1 FROM articles")
             new_id = cur.fetchone()[0]
             prefix = slugify(question)
@@ -201,11 +196,6 @@ for i, row in enumerate(rows):
 
         if not question or not answer:
             errors.append(f"Row {i+1}: missing question or answer")
-            continue
-
-        cur.execute("SELECT COUNT(*) FROM articles WHERE question=%s", (question,))
-        if cur.fetchone()[0] > 0:
-            skipped += 1
             continue
 
         cur.execute("SELECT COALESCE(MAX(id),0)+1 FROM articles")
