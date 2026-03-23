@@ -10,12 +10,14 @@ import {
   Settings,
   LogOut,
   ScrollText,
+  BookMarked,
 } from "lucide-react";
 
 const navLinks = [
   { href: "/admin", label: "لوحة التحكم", icon: LayoutDashboard },
   { href: "/admin/articles", label: "الفتاوى", icon: BookOpen },
   { href: "/admin/research", label: "الأبحاث", icon: ScrollText },
+  { href: "/admin/books", label: "كتب الشيخ", icon: BookMarked },
   { href: "/admin/categories", label: "التصنيفات", icon: FolderTree },
   { href: "/admin/import", label: "استيراد البيانات", icon: Upload },
   { href: "/admin/reports", label: "التقارير", icon: BarChart2 },

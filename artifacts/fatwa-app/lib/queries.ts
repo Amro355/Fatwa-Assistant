@@ -1,4 +1,4 @@
-import { db, articlesTable, categoriesTable, researchDocumentsTable, settingsTable, reportsTable } from "./db";
+import { db, articlesTable, categoriesTable, researchDocumentsTable, booksTable, settingsTable, reportsTable } from "./db";
 import { eq, ilike, and, or, desc, asc, sql, count, isNull, inArray } from "drizzle-orm";
 
 const publicArticleCondition = and(
@@ -244,4 +244,20 @@ export async function toggleArticleDisabled(id: number, disabled: boolean) {
 
 export async function toggleArticlePublished(id: number, published: boolean) {
   await db.update(articlesTable).set({ isPublished: published, updatedAt: new Date() }).where(eq(articlesTable.id, id));
+}
+
+// ─── Books ────────────────────────────────────────────────────────────────────
+
+export async function getBooks() {
+  return db.select().from(booksTable).orderBy(desc(booksTable.createdAt));
+}
+
+export async function getBookBySlug(slug: string) {
+  const results = await db.select().from(booksTable).where(eq(booksTable.slug, slug)).limit(1);
+  return results[0] ?? null;
+}
+
+export async function getBookById(id: number) {
+  const results = await db.select().from(booksTable).where(eq(booksTable.id, id)).limit(1);
+  return results[0] ?? null;
 }

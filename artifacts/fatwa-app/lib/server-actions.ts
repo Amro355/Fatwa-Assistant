@@ -11,7 +11,7 @@ import {
   getArticlesByIds,
 } from "./queries";
 import { isAdminAuthenticated } from "./auth";
-import { db, articlesTable, categoriesTable, researchDocumentsTable, settingsTable, eq, sql, count } from "./db";
+import { db, articlesTable, categoriesTable, researchDocumentsTable, booksTable, settingsTable, eq, sql, count } from "./db";
 
 function slugify(text: string, maxLen = 40): string {
   return text
@@ -327,6 +327,74 @@ export async function clearAllDataAction(confirm: string): Promise<{ success: bo
   } catch (e: unknown) {
     const msg = e instanceof Error ? e.message : String(e);
     return { success: false, message: `خطأ: ${msg}` };
+  }
+}
+
+// ─── Books CRUD ───────────────────────────────────────────────────────────────
+
+export async function createBookAction(
+  formData: FormData
+): Promise<{ success: boolean; error?: string }> {
+  const isAuth = await isAdminAuthenticated();
+  if (!isAuth) return { success: false, error: "غير مصرح" };
+
+  const title = (formData.get("title") as string)?.trim();
+  const author = (formData.get("author") as string)?.trim() || null;
+  const description = (formData.get("description") as string)?.trim() || null;
+  const coverUrl = (formData.get("coverUrl") as string)?.trim() || null;
+  const externalUrl = (formData.get("externalUrl") as string)?.trim() || null;
+
+  if (!title) return { success: false, error: "عنوان الكتاب مطلوب" };
+
+  try {
+    const slug = slugify(title) || `book-${Date.now()}`;
+    await db.insert(booksTable).values({ title, author, description, coverUrl, externalUrl, slug });
+    revalidatePath("/books");
+    revalidatePath("/admin/books");
+    return { success: true };
+  } catch (e) {
+    return { success: false, error: String(e) };
+  }
+}
+
+export async function updateBookAction(
+  id: number,
+  formData: FormData
+): Promise<{ success: boolean; error?: string }> {
+  const isAuth = await isAdminAuthenticated();
+  if (!isAuth) return { success: false, error: "غير مصرح" };
+
+  const title = (formData.get("title") as string)?.trim();
+  const author = (formData.get("author") as string)?.trim() || null;
+  const description = (formData.get("description") as string)?.trim() || null;
+  const coverUrl = (formData.get("coverUrl") as string)?.trim() || null;
+  const externalUrl = (formData.get("externalUrl") as string)?.trim() || null;
+
+  if (!title) return { success: false, error: "عنوان الكتاب مطلوب" };
+
+  try {
+    await db.update(booksTable).set({ title, author, description, coverUrl, externalUrl }).where(eq(booksTable.id, id));
+    revalidatePath("/books");
+    revalidatePath("/admin/books");
+    return { success: true };
+  } catch (e) {
+    return { success: false, error: String(e) };
+  }
+}
+
+export async function deleteBookAction(
+  id: number
+): Promise<{ success: boolean; error?: string }> {
+  const isAuth = await isAdminAuthenticated();
+  if (!isAuth) return { success: false, error: "غير مصرح" };
+
+  try {
+    await db.delete(booksTable).where(eq(booksTable.id, id));
+    revalidatePath("/books");
+    revalidatePath("/admin/books");
+    return { success: true };
+  } catch (e) {
+    return { success: false, error: String(e) };
   }
 }
 

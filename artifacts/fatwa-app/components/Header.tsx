@@ -49,6 +49,7 @@ export default function Header({ siteName }: { siteName: string }) {
             <Link href="/categories" className="hover:text-accent transition-colors">التصنيفات</Link>
             <Link href="/search" className="hover:text-accent transition-colors">البحث</Link>
             <Link href="/research" className="hover:text-accent transition-colors">الأبحاث</Link>
+            <Link href="/books" className="hover:text-accent transition-colors">كتب الشيخ</Link>
             <Link href="/favorites" className="hover:text-accent transition-colors">المفضلة</Link>
             <Link href="/about" className="hover:text-accent transition-colors">عن الموسوعة</Link>
             <ThemeToggle />
@@ -84,6 +85,7 @@ export default function Header({ siteName }: { siteName: string }) {
               <Link href="/categories" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">التصنيفات</Link>
               <Link href="/search" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">البحث</Link>
               <Link href="/research" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">الأبحاث</Link>
+              <Link href="/books" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">كتب الشيخ</Link>
               <Link href="/favorites" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">المفضلة</Link>
               <Link href="/about" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">عن الموسوعة</Link>
               <Link href="/contact" onClick={() => setMenuOpen(false)} className="py-2.5 hover:text-accent border-b border-white/10">تواصل معنا</Link>
