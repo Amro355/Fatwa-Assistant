@@ -120,7 +120,7 @@ export default async function FatwaPage({ params }: PageProps) {
 
         {/* ── Actions ── */}
         <div className="border-t border-border px-6 md:px-10 py-4">
-          <FatwaActions articleId={article.id} question={article.question} answer={article.answer} />
+          <FatwaActions articleId={article.id} question={article.question} answer={article.answer} sources={article.sources} />
         </div>
       </article>
 

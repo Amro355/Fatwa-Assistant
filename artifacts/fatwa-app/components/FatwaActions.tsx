@@ -7,9 +7,10 @@ interface Props {
   articleId: number;
   question: string;
   answer: string;
+  sources?: string | null;
 }
 
-export default function FatwaActions({ articleId, question, answer }: Props) {
+export default function FatwaActions({ articleId, question, answer, sources }: Props) {
   const [copied, setCopied] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
   const [shared, setShared] = useState(false);
@@ -20,7 +21,9 @@ export default function FatwaActions({ articleId, question, answer }: Props) {
   }, [articleId]);
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(`${question}\n\n${answer}`);
+    const parts = [`السؤال:\n${question}`, `الجواب:\n${answer}`];
+    if (sources?.trim()) parts.push(`المصدر:\n${sources.trim()}`);
+    await navigator.clipboard.writeText(parts.join("\n\n"));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
